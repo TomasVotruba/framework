@@ -1098,9 +1098,7 @@ class LazyCollection implements CanBeEscapedWhenCastToString, Enumerable
         /** @var (callable(TValue,TKey): bool) $predicate */
         $predicate = $this->useAsCallable($value)
             ? $value
-            : function ($item) use ($value, $strict) {
-                return $strict ? $item === $value : $item == $value;
-            };
+            : fn ($item) => $strict ? $item === $value : $item == $value;
 
         foreach ($this as $key => $item) {
             if ($predicate($item, $key)) {
@@ -1125,9 +1123,7 @@ class LazyCollection implements CanBeEscapedWhenCastToString, Enumerable
         /** @var (callable(TValue,TKey): bool) $predicate */
         $predicate = $this->useAsCallable($value)
             ? $value
-            : function ($item) use ($value, $strict) {
-                return $strict ? $item === $value : $item == $value;
-            };
+            : fn ($item) => $strict ? $item === $value : $item == $value;
 
         foreach ($this as $key => $item) {
             if ($predicate($item, $key)) {
@@ -1154,9 +1150,7 @@ class LazyCollection implements CanBeEscapedWhenCastToString, Enumerable
         /** @var (callable(TValue,TKey): bool) $predicate */
         $predicate = $this->useAsCallable($value)
             ? $value
-            : function ($item) use ($value, $strict) {
-                return $strict ? $item === $value : $item == $value;
-            };
+            : fn ($item) => $strict ? $item === $value : $item == $value;
 
         foreach ($this as $key => $item) {
             if ($found) {

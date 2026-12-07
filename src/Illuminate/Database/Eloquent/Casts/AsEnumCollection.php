@@ -44,19 +44,15 @@ class AsEnumCollection implements Castable
 
                 $enumClass = $this->arguments[0];
 
-                return (new Collection($data))->map(function ($value) use ($enumClass) {
-                    return is_subclass_of($enumClass, BackedEnum::class)
-                        ? $enumClass::from($value)
-                        : constant($enumClass.'::'.$value);
-                });
+                return (new Collection($data))->map(fn ($value) => is_subclass_of($enumClass, BackedEnum::class)
+                    ? $enumClass::from($value)
+                    : constant($enumClass.'::'.$value));
             }
 
             public function set($model, $key, $value, $attributes)
             {
                 $value = $value !== null
-                    ? Json::encode((new Collection($value))->map(function ($enum) {
-                        return $this->getStorableEnumValue($enum);
-                    })->jsonSerialize())
+                    ? Json::encode((new Collection($value))->map(fn ($enum) => $this->getStorableEnumValue($enum))->jsonSerialize())
                     : null;
 
                 return [$key => $value];

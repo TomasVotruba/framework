@@ -94,9 +94,7 @@ class QueueServiceProvider extends ServiceProvider implements DeferrableProvider
      */
     protected function registerConnection()
     {
-        $this->app->singleton('queue.connection', function ($app) {
-            return $app['queue']->connection();
-        });
+        $this->app->singleton('queue.connection', fn ($app) => $app['queue']->connection());
     }
 
     /**
@@ -120,9 +118,7 @@ class QueueServiceProvider extends ServiceProvider implements DeferrableProvider
      */
     protected function registerNullConnector($manager)
     {
-        $manager->addConnector('null', function () {
-            return new NullConnector;
-        });
+        $manager->addConnector('null', fn () => new NullConnector);
     }
 
     /**
@@ -133,9 +129,7 @@ class QueueServiceProvider extends ServiceProvider implements DeferrableProvider
      */
     protected function registerSyncConnector($manager)
     {
-        $manager->addConnector('sync', function () {
-            return new SyncConnector;
-        });
+        $manager->addConnector('sync', fn () => new SyncConnector);
     }
 
     /**
@@ -146,9 +140,7 @@ class QueueServiceProvider extends ServiceProvider implements DeferrableProvider
      */
     protected function registerDeferredConnector($manager)
     {
-        $manager->addConnector('deferred', function () {
-            return new DeferredConnector;
-        });
+        $manager->addConnector('deferred', fn () => new DeferredConnector);
     }
 
     /**
@@ -159,9 +151,7 @@ class QueueServiceProvider extends ServiceProvider implements DeferrableProvider
      */
     protected function registerBackgroundConnector($manager)
     {
-        $manager->addConnector('background', function () {
-            return new BackgroundConnector;
-        });
+        $manager->addConnector('background', fn () => new BackgroundConnector);
     }
 
     /**
@@ -172,12 +162,10 @@ class QueueServiceProvider extends ServiceProvider implements DeferrableProvider
      */
     protected function registerFailoverConnector($manager)
     {
-        $manager->addConnector('failover', function () use ($manager) {
-            return new FailoverConnector(
-                $manager,
-                $this->app->make(EventDispatcher::class)
-            );
-        });
+        $manager->addConnector('failover', fn () => new FailoverConnector(
+            $manager,
+            $this->app->make(EventDispatcher::class)
+        ));
     }
 
     /**
@@ -188,9 +176,7 @@ class QueueServiceProvider extends ServiceProvider implements DeferrableProvider
      */
     protected function registerDatabaseConnector($manager)
     {
-        $manager->addConnector('database', function () {
-            return new DatabaseConnector($this->app['db']);
-        });
+        $manager->addConnector('database', fn () => new DatabaseConnector($this->app['db']));
     }
 
     /**
@@ -201,9 +187,7 @@ class QueueServiceProvider extends ServiceProvider implements DeferrableProvider
      */
     protected function registerRedisConnector($manager)
     {
-        $manager->addConnector('redis', function () {
-            return new RedisConnector($this->app['redis']);
-        });
+        $manager->addConnector('redis', fn () => new RedisConnector($this->app['redis']));
     }
 
     /**
@@ -214,9 +198,7 @@ class QueueServiceProvider extends ServiceProvider implements DeferrableProvider
      */
     protected function registerBeanstalkdConnector($manager)
     {
-        $manager->addConnector('beanstalkd', function () {
-            return new BeanstalkdConnector;
-        });
+        $manager->addConnector('beanstalkd', fn () => new BeanstalkdConnector);
     }
 
     /**
@@ -227,9 +209,7 @@ class QueueServiceProvider extends ServiceProvider implements DeferrableProvider
      */
     protected function registerSqsConnector($manager)
     {
-        $manager->addConnector('sqs', function () {
-            return new SqsConnector;
-        });
+        $manager->addConnector('sqs', fn () => new SqsConnector);
     }
 
     /**
@@ -240,9 +220,7 @@ class QueueServiceProvider extends ServiceProvider implements DeferrableProvider
     protected function registerWorker()
     {
         $this->app->singleton('queue.worker', function ($app) {
-            $isDownForMaintenance = function () {
-                return $this->app->isDownForMaintenance();
-            };
+            $isDownForMaintenance = (fn () => $this->app->isDownForMaintenance());
 
             $resetScope = function () use ($app) {
                 if (method_exists($app['log'], 'flushSharedContext')) {
@@ -288,9 +266,7 @@ class QueueServiceProvider extends ServiceProvider implements DeferrableProvider
      */
     protected function registerListener()
     {
-        $this->app->singleton('queue.listener', function ($app) {
-            return new Listener($app->basePath());
-        });
+        $this->app->singleton('queue.listener', fn ($app) => new Listener($app->basePath()));
     }
 
     /**
@@ -300,9 +276,7 @@ class QueueServiceProvider extends ServiceProvider implements DeferrableProvider
      */
     protected function registerRoutes()
     {
-        $this->app->singleton('queue.routes', function () {
-            return new QueueRoutes;
-        });
+        $this->app->singleton('queue.routes', fn () => new QueueRoutes);
     }
 
     /**

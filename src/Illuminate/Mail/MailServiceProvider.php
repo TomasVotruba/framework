@@ -25,13 +25,9 @@ class MailServiceProvider extends ServiceProvider implements DeferrableProvider
      */
     protected function registerIlluminateMailer()
     {
-        $this->app->singleton('mail.manager', function ($app) {
-            return new MailManager($app);
-        });
+        $this->app->singleton('mail.manager', fn ($app) => new MailManager($app));
 
-        $this->app->bind('mailer', function ($app) {
-            return $app->make('mail.manager')->mailer();
-        });
+        $this->app->bind('mailer', fn ($app) => $app->make('mail.manager')->mailer());
     }
 
     /**

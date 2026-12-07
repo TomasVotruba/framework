@@ -44,11 +44,9 @@ class AsEnumArrayObject implements Castable
 
                 $enumClass = $this->arguments[0];
 
-                return new ArrayObject((new Collection($data))->map(function ($value) use ($enumClass) {
-                    return is_subclass_of($enumClass, BackedEnum::class)
-                        ? $enumClass::from($value)
-                        : constant($enumClass.'::'.$value);
-                })->toArray());
+                return new ArrayObject((new Collection($data))->map(fn ($value) => is_subclass_of($enumClass, BackedEnum::class)
+                    ? $enumClass::from($value)
+                    : constant($enumClass.'::'.$value))->toArray());
             }
 
             public function set($model, $key, $value, $attributes)

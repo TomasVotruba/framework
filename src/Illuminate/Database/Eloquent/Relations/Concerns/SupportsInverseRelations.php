@@ -40,11 +40,9 @@ trait SupportsInverseRelations
         }
 
         if ($this->inverseRelationship === null && $relation) {
-            $this->query->afterQuery(function ($result) {
-                return $this->inverseRelationship
-                    ? $this->applyInverseRelationToCollection($result, $this->getParent())
-                    : $result;
-            });
+            $this->query->afterQuery(fn ($result) => $this->inverseRelationship
+                ? $this->applyInverseRelationToCollection($result, $this->getParent())
+                : $result);
         }
 
         $this->inverseRelationship = $relation;

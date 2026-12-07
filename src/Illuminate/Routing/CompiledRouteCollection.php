@@ -260,9 +260,7 @@ class CompiledRouteCollection extends AbstractRouteCollection
     public function getRoutes()
     {
         return (new Collection($this->attributes))
-            ->map(function (array $attributes) {
-                return $this->newRoute($attributes);
-            })
+            ->map(fn (array $attributes) => $this->newRoute($attributes))
             ->merge($this->routes->getRoutes())
             ->values()
             ->all();
@@ -291,9 +289,7 @@ class CompiledRouteCollection extends AbstractRouteCollection
     public function getRoutesByName()
     {
         return (new Collection($this->getRoutes()))
-            ->keyBy(function (Route $route) {
-                return $route->getName();
-            })
+            ->keyBy(fn (Route $route) => $route->getName())
             ->all();
     }
 

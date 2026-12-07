@@ -58,9 +58,7 @@ class DatabaseBatchRepository implements PrunableBatchRepository
             ->limit($limit)
             ->when($before, fn ($q) => $q->where('id', '<', $before))
             ->get()
-            ->map(function ($batch) {
-                return $this->toBatch($batch);
-            })
+            ->map(fn ($batch) => $this->toBatch($batch))
             ->all();
     }
 
@@ -127,13 +125,11 @@ class DatabaseBatchRepository implements PrunableBatchRepository
      */
     public function decrementPendingJobs(string $batchId, string $jobId)
     {
-        $values = $this->updateAtomicValues($batchId, function ($batch) use ($jobId) {
-            return [
-                'pending_jobs' => $batch->pending_jobs - 1,
-                'failed_jobs' => $batch->failed_jobs,
-                'failed_job_ids' => json_encode(array_values(array_diff((array) json_decode($batch->failed_job_ids, true), [$jobId]))),
-            ];
-        });
+        $values = $this->updateAtomicValues($batchId, fn ($batch) => [
+            'pending_jobs' => $batch->pending_jobs - 1,
+            'failed_jobs' => $batch->failed_jobs,
+            'failed_job_ids' => json_encode(array_values(array_diff((array) json_decode($batch->failed_job_ids, true), [$jobId]))),
+        ]);
 
         return new UpdatedBatchJobCounts(
             $values['pending_jobs'],
@@ -148,13 +144,11 @@ class DatabaseBatchRepository implements PrunableBatchRepository
      */
     public function incrementFailedJobs(string $batchId, string $jobId)
     {
-        $values = $this->updateAtomicValues($batchId, function ($batch) use ($jobId) {
-            return [
-                'pending_jobs' => $batch->pending_jobs,
-                'failed_jobs' => $batch->failed_jobs + 1,
-                'failed_job_ids' => json_encode(array_values(array_unique(array_merge((array) json_decode($batch->failed_job_ids, true), [$jobId])))),
-            ];
-        });
+        $values = $this->updateAtomicValues($batchId, fn ($batch) => [
+            'pending_jobs' => $batch->pending_jobs,
+            'failed_jobs' => $batch->failed_jobs + 1,
+            'failed_job_ids' => json_encode(array_values(array_unique(array_merge((array) json_decode($batch->failed_job_ids, true), [$jobId])))),
+        ]);
 
         return new UpdatedBatchJobCounts(
             $values['pending_jobs'],

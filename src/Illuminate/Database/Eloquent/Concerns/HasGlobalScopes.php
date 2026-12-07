@@ -44,10 +44,8 @@ trait HasGlobalScopes
 
         return $attributes->map(fn ($attribute) => $attribute->getArguments())
             ->flatten()
-            ->when($isEloquentGrandchild, function (Collection $attributes) {
-                return (new Collection(get_parent_class(static::class)::resolveGlobalScopeAttributes()))
-                    ->merge($attributes);
-            })
+            ->when($isEloquentGrandchild, fn (Collection $attributes) => (new Collection(get_parent_class(static::class)::resolveGlobalScopeAttributes()))
+                ->merge($attributes))
             ->all();
     }
 

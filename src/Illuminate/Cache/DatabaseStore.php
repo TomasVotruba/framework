@@ -135,22 +135,16 @@ class DatabaseStore implements CanFlushLocks, LockProvider, Store
         // the prefix value. Then we will need to iterate through each of the items
         // and convert them to an object when they are currently in array format.
         $values = $this->table()
-            ->whereIn('key', array_map(function ($key) {
-                return $this->prefix.$key;
-            }, $keys))
+            ->whereIn('key', array_map(fn ($key) => $this->prefix.$key, $keys))
             ->get()
-            ->map(function ($value) {
-                return is_array($value) ? (object) $value : $value;
-            });
+            ->map(fn ($value) => is_array($value) ? (object) $value : $value);
 
         $currentTime = $this->currentTime();
 
         // If this cache expiration date is past the current time, we will remove this
         // item from the cache. Then we will return a null value since the cache is
         // expired. We will use "Carbon" to make this comparison with the column.
-        [$values, $expired] = $values->partition(function ($cache) use ($currentTime) {
-            return $cache->expiration > $currentTime;
-        });
+        [$values, $expired] = $values->partition(fn ($cache) => $cache->expiration > $currentTime);
 
         if ($expired->isNotEmpty()) {
             $this->forgetManyIfExpired($expired->pluck('key')->all(), prefixed: true);
@@ -241,9 +235,7 @@ class DatabaseStore implements CanFlushLocks, LockProvider, Store
      */
     public function increment($key, $value = 1)
     {
-        return $this->incrementOrDecrement($key, $value, function ($current, $value) {
-            return $current + $value;
-        });
+        return $this->incrementOrDecrement($key, $value, fn ($current, $value) => $current + $value);
     }
 
     /**
@@ -255,9 +247,7 @@ class DatabaseStore implements CanFlushLocks, LockProvider, Store
      */
     public function decrement($key, $value = 1)
     {
-        return $this->incrementOrDecrement($key, $value, function ($current, $value) {
-            return $current - $value;
-        });
+        return $this->incrementOrDecrement($key, $value, fn ($current, $value) => $current - $value);
     }
 
     /**

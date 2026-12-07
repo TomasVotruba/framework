@@ -364,9 +364,7 @@ trait EnumeratesValues
      */
     public function value($key, $default = null)
     {
-        $value = $this->first(function ($target) use ($key) {
-            return data_has($target, $key);
-        });
+        $value = $this->first(fn ($target) => data_has($target, $key));
 
         return data_get($value, $key, $default);
     }
@@ -922,11 +920,9 @@ trait EnumeratesValues
     {
         $useAsCallable = $this->useAsCallable($callback);
 
-        return $this->filter(function ($value, $key) use ($callback, $useAsCallable) {
-            return $useAsCallable
-                ? ! $callback($value, $key)
-                : $value != $callback;
-        });
+        return $this->filter(fn ($value, $key) => $useAsCallable
+            ? ! $callback($value, $key)
+            : $value != $callback);
     }
 
     /**
@@ -1017,13 +1013,11 @@ trait EnumeratesValues
      */
     public function jsonSerialize(): array
     {
-        return array_map(function ($value) {
-            return match (true) {
-                $value instanceof JsonSerializable => $value->jsonSerialize(),
-                $value instanceof Jsonable => json_decode($value->toJson(), true),
-                $value instanceof Arrayable => $value->toArray(),
-                default => $value,
-            };
+        return array_map(fn ($value) => match (true) {
+            $value instanceof JsonSerializable => $value->jsonSerialize(),
+            $value instanceof Jsonable => json_decode($value->toJson(), true),
+            $value instanceof Arrayable => $value->toArray(),
+            default => $value,
         }, $this->all());
     }
 
@@ -1155,12 +1149,10 @@ trait EnumeratesValues
             $retrieved = enum_value(data_get($item, $key));
             $value = enum_value($value);
 
-            $strings = array_filter([$retrieved, $value], function ($value) {
-                return match (true) {
-                    is_string($value) => true,
-                    $value instanceof \Stringable => true,
-                    default => false,
-                };
+            $strings = array_filter([$retrieved, $value], fn ($value) => match (true) {
+                is_string($value) => true,
+                $value instanceof \Stringable => true,
+                default => false,
             });
 
             if (count($strings) < 2 && count(array_filter([$retrieved, $value], 'is_object')) == 1) {

@@ -285,11 +285,7 @@ class QueueFake extends QueueManager implements Fake, Queue
      */
     protected function assertPushedWithChainOfClasses($job, $expectedChain, $callback)
     {
-        $matching = $this->pushed($job, $callback)->contains(function ($pushedJob) use ($expectedChain) {
-            return (new Collection($pushedJob->chained))->map(function ($job) {
-                return get_class(unserialize($job));
-            })->all() === $expectedChain;
-        });
+        $matching = $this->pushed($job, $callback)->contains(fn ($pushedJob) => (new Collection($pushedJob->chained))->map(fn ($job) => get_class(unserialize($job)))->all() === $expectedChain);
 
         PHPUnit::assertTrue(
             $matching, 'The expected chain was not pushed.'

@@ -481,9 +481,7 @@ class Middleware
             \Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull::class,
         ]));
 
-        $middleware = Arr::flatten(array_map(function ($middleware) {
-            return $this->replacements[$middleware] ?? $middleware;
-        }, $middleware));
+        $middleware = Arr::flatten(array_map(fn ($middleware) => $this->replacements[$middleware] ?? $middleware, $middleware));
 
         return array_values(array_filter(
             array_diff(
@@ -521,9 +519,7 @@ class Middleware
         $middleware = array_merge($middleware, $this->groups);
 
         foreach ($middleware as $group => $groupedMiddleware) {
-            $middleware[$group] = Arr::flatten(array_map(function ($groupMiddleware) use ($group) {
-                return $this->groupReplacements[$group][$groupMiddleware] ?? $groupMiddleware;
-            }, $groupedMiddleware));
+            $middleware[$group] = Arr::flatten(array_map(fn ($groupMiddleware) => $this->groupReplacements[$group][$groupMiddleware] ?? $groupMiddleware, $groupedMiddleware));
         }
 
         foreach ($this->groupRemovals as $group => $removals) {

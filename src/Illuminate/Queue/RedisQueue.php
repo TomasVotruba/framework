@@ -437,9 +437,7 @@ class RedisQueue extends Queue implements QueueContract, ClearableQueue
             $this->createPayload($job, $this->getQueue($queue), $data),
             $queue,
             null,
-            function ($payload, $queue) {
-                return $this->pushRaw($payload, $queue);
-            }
+            fn ($payload, $queue) => $this->pushRaw($payload, $queue)
         );
     }
 
@@ -478,9 +476,7 @@ class RedisQueue extends Queue implements QueueContract, ClearableQueue
             $this->createPayload($job, $this->getQueue($queue), $data, $delay),
             $queue,
             $delay,
-            function ($payload, $queue, $delay) {
-                return $this->laterRaw($delay, $payload, $queue);
-            }
+            fn ($payload, $queue, $delay) => $this->laterRaw($delay, $payload, $queue)
         );
     }
 

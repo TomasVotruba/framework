@@ -212,9 +212,7 @@ class Markdown
      */
     public function htmlComponentPaths()
     {
-        return array_map(function ($path) {
-            return $path.'/html';
-        }, $this->componentPaths());
+        return array_map(fn ($path) => $path.'/html', $this->componentPaths());
     }
 
     /**
@@ -224,9 +222,7 @@ class Markdown
      */
     public function textComponentPaths()
     {
-        return array_map(function ($path) {
-            return $path.'/text';
-        }, $this->componentPaths());
+        return array_map(fn ($path) => $path.'/text', $this->componentPaths());
     }
 
     /**

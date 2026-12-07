@@ -860,9 +860,7 @@ class Grammar extends BaseGrammar
      */
     protected function compileHavings(Builder $query)
     {
-        return 'having '.$this->removeLeadingBoolean((new Collection($query->havings))->map(function ($having) {
-            return $having['boolean'].' '.$this->compileHaving($having);
-        })->implode(' '));
+        return 'having '.$this->removeLeadingBoolean((new Collection($query->havings))->map(fn ($having) => $having['boolean'].' '.$this->compileHaving($having))->implode(' '));
     }
 
     /**
@@ -1566,9 +1564,7 @@ class Grammar extends BaseGrammar
      */
     protected function concatenate($segments)
     {
-        return implode(' ', array_filter($segments, function ($value) {
-            return (string) $value !== '';
-        }));
+        return implode(' ', array_filter($segments, fn ($value) => (string) $value !== ''));
     }
 
     /**

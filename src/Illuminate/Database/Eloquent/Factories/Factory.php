@@ -244,9 +244,7 @@ abstract class Factory
             return [];
         }
 
-        return array_map(function () use ($attributes, $parent) {
-            return $this->state($attributes)->getExpandedAttributes($parent);
-        }, range(1, $this->count));
+        return array_map(fn () => $this->state($attributes)->getExpandedAttributes($parent), range(1, $this->count));
     }
 
     /**
@@ -288,9 +286,7 @@ abstract class Factory
         }
 
         return new EloquentCollection(
-            (new Collection($records))->map(function ($record) {
-                return $this->state($record)->create();
-            })
+            (new Collection($records))->map(fn ($record) => $this->state($record)->create())
         );
     }
 
@@ -434,9 +430,7 @@ abstract class Factory
                 return $this->newModel()->newCollection();
             }
 
-            $instances = $this->newModel()->newCollection(array_map(function () use ($parent) {
-                return $this->makeInstance($parent);
-            }, range(1, $this->count)));
+            $instances = $this->newModel()->newCollection(array_map(fn () => $this->makeInstance($parent), range(1, $this->count)));
 
             $this->callAfterMaking($instances);
 
@@ -463,9 +457,7 @@ abstract class Factory
         }
 
         return new EloquentCollection(
-            (new Collection($records))->map(function ($record) {
-                return $this->state($record)->make();
-            })
+            (new Collection($records))->map(fn ($record) => $this->state($record)->make())
         );
     }
 
@@ -535,11 +527,7 @@ abstract class Factory
      */
     protected function getRawAttributes(?Model $parent)
     {
-        return $this->states->pipe(function ($states) {
-            return $this->for->isEmpty() ? $states : new Collection(array_merge([function () {
-                return $this->parentResolvers();
-            }], $states->all()));
-        })->reduce(function ($carry, $state) use ($parent) {
+        return $this->states->pipe(fn ($states) => $this->for->isEmpty() ? $states : new Collection(array_merge([fn () => $this->parentResolvers()], $states->all())))->reduce(function ($carry, $state) use ($parent) {
             if ($state instanceof Closure) {
                 $state = $state->bindTo($this);
             }

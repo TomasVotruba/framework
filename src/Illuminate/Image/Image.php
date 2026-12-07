@@ -479,9 +479,7 @@ class Image implements Responsable, Stringable
      */
     public function mimeType(): string
     {
-        return once(function () {
-            return (new finfo(FILEINFO_MIME_TYPE))->buffer($this->toBytes());
-        });
+        return once(fn () => (new finfo(FILEINFO_MIME_TYPE))->buffer($this->toBytes()));
     }
 
     /**

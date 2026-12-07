@@ -128,12 +128,10 @@ class MorphToMany extends BelongsToMany
      */
     protected function getCurrentlyAttachedPivotsForIds($ids = null)
     {
-        return parent::getCurrentlyAttachedPivotsForIds($ids)->map(function ($record) {
-            return $record instanceof MorphPivot
-                ? $record->setMorphType($this->morphType)
-                    ->setMorphClass($this->morphClass)
-                : $record;
-        });
+        return parent::getCurrentlyAttachedPivotsForIds($ids)->map(fn ($record) => $record instanceof MorphPivot
+            ? $record->setMorphType($this->morphType)
+                ->setMorphClass($this->morphClass)
+            : $record);
     }
 
     /**

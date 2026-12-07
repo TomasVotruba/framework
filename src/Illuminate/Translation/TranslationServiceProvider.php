@@ -39,9 +39,7 @@ class TranslationServiceProvider extends ServiceProvider implements DeferrablePr
      */
     protected function registerLoader()
     {
-        $this->app->singleton('translation.loader', function ($app) {
-            return new FileLoader($app['files'], [__DIR__.'/lang', $app['path.lang']]);
-        });
+        $this->app->singleton('translation.loader', fn ($app) => new FileLoader($app['files'], [__DIR__.'/lang', $app['path.lang']]));
     }
 
     /**

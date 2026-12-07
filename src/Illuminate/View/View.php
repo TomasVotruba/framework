@@ -84,9 +84,7 @@ class View implements ArrayAccess, Htmlable, Stringable, ViewContract
      */
     public function fragment($fragment)
     {
-        return $this->render(function () use ($fragment) {
-            return $this->factory->getFragment($fragment);
-        });
+        return $this->render(fn () => $this->factory->getFragment($fragment));
     }
 
     /**
@@ -230,9 +228,7 @@ class View implements ArrayAccess, Htmlable, Stringable, ViewContract
      */
     public function renderSections()
     {
-        return $this->render(function () {
-            return $this->factory->getSections();
-        });
+        return $this->render(fn () => $this->factory->getSections());
     }
 
     /**

@@ -392,9 +392,7 @@ class PostgresGrammar extends Grammar
     {
         $language = $command->language ?: 'english';
 
-        $columns = array_map(function ($column) use ($language) {
-            return "to_tsvector({$this->quoteString($language)}, {$this->wrap($column)})";
-        }, $command->columns);
+        $columns = array_map(fn ($column) => "to_tsvector({$this->quoteString($language)}, {$this->wrap($column)})", $command->columns);
 
         return sprintf('create index %s%s on %s using gin ((%s))',
             $command->online ? 'concurrently ' : '',
@@ -456,9 +454,7 @@ class PostgresGrammar extends Grammar
      */
     protected function columnizeWithOperatorClass(array $columns, $operatorClass)
     {
-        return implode(', ', array_map(function ($column) use ($operatorClass) {
-            return $this->wrap($column).' '.$operatorClass;
-        }, $columns));
+        return implode(', ', array_map(fn ($column) => $this->wrap($column).' '.$operatorClass, $columns));
     }
 
     /**

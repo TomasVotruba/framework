@@ -482,11 +482,9 @@ class PostgresGrammar extends Grammar
 
         $sql .= ' on conflict ('.$this->columnize($uniqueBy).') do update set ';
 
-        $columns = (new Collection($update))->map(function ($value, $key) {
-            return is_numeric($key)
-                ? $this->wrap($value).' = '.$this->wrapValue('excluded').'.'.$this->wrap($value)
-                : $this->wrap($key).' = '.$this->parameter($value);
-        })->implode(', ');
+        $columns = (new Collection($update))->map(fn ($value, $key) => is_numeric($key)
+            ? $this->wrap($value).' = '.$this->wrapValue('excluded').'.'.$this->wrap($value)
+            : $this->wrap($key).' = '.$this->parameter($value))->implode(', ');
 
         return $sql.$columns;
     }
@@ -608,11 +606,9 @@ class PostgresGrammar extends Grammar
     public function prepareBindingsForUpdateFrom(array $bindings, array $values)
     {
         $values = (new Collection($values))
-            ->map(function ($value, $column) {
-                return is_array($value) || ($this->isJsonSelector($column) && ! $this->isExpression($value))
-                    ? json_encode($value)
-                    : $value;
-            })
+            ->map(fn ($value, $column) => is_array($value) || ($this->isJsonSelector($column) && ! $this->isExpression($value))
+                ? json_encode($value)
+                : $value)
             ->all();
 
         $bindingsWithoutWhere = Arr::except($bindings, ['select', 'where']);
@@ -650,11 +646,9 @@ class PostgresGrammar extends Grammar
     #[\Override]
     public function prepareBindingsForUpdate(array $bindings, array $values)
     {
-        $values = (new Collection($values))->map(function ($value, $column) {
-            return is_array($value) || ($this->isJsonSelector($column) && ! $this->isExpression($value))
-                ? json_encode($value)
-                : $value;
-        })->all();
+        $values = (new Collection($values))->map(fn ($value, $column) => is_array($value) || ($this->isJsonSelector($column) && ! $this->isExpression($value))
+            ? json_encode($value)
+            : $value)->all();
 
         $cleanBindings = Arr::except($bindings, 'select');
 

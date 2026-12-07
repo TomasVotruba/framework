@@ -81,9 +81,7 @@ class ViewServiceProvider extends ServiceProvider
      */
     public function registerViewFinder()
     {
-        $this->app->bind('view.finder', function ($app) {
-            return new FileViewFinder($app['files'], $app['config']['view.paths']);
-        });
+        $this->app->bind('view.finder', fn ($app) => new FileViewFinder($app['files'], $app['config']['view.paths']));
     }
 
     /**
@@ -136,9 +134,7 @@ class ViewServiceProvider extends ServiceProvider
      */
     public function registerFileEngine($resolver)
     {
-        $resolver->register('file', function () {
-            return new FileEngine(Container::getInstance()->make('files'));
-        });
+        $resolver->register('file', fn () => new FileEngine(Container::getInstance()->make('files')));
     }
 
     /**
@@ -149,9 +145,7 @@ class ViewServiceProvider extends ServiceProvider
      */
     public function registerPhpEngine($resolver)
     {
-        $resolver->register('php', function () {
-            return new PhpEngine(Container::getInstance()->make('files'));
-        });
+        $resolver->register('php', fn () => new PhpEngine(Container::getInstance()->make('files')));
     }
 
     /**

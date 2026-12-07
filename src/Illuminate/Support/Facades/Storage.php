@@ -117,13 +117,9 @@ class Storage extends Facade
         ));
 
         return tap($fake, function ($fake) {
-            $fake->buildTemporaryUrlsUsing(function ($path, $expiration) {
-                return URL::to($path.'?expiration='.$expiration->getTimestamp());
-            });
+            $fake->buildTemporaryUrlsUsing(fn ($path, $expiration) => URL::to($path.'?expiration='.$expiration->getTimestamp()));
 
-            $fake->buildTemporaryUploadUrlsUsing(function ($path, $expiration) {
-                return ['url' => URL::to($path.'?expiration='.$expiration->getTimestamp()), 'headers' => []];
-            });
+            $fake->buildTemporaryUploadUrlsUsing(fn ($path, $expiration) => ['url' => URL::to($path.'?expiration='.$expiration->getTimestamp()), 'headers' => []]);
         });
     }
 

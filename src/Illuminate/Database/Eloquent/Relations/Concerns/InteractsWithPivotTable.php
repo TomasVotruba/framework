@@ -181,9 +181,7 @@ trait InteractsWithPivotTable
      */
     public function syncWithPivotValues($ids, array $values, bool $detaching = true)
     {
-        return $this->sync((new BaseCollection($this->parseIds($ids)))->mapWithKeys(function ($id) use ($values) {
-            return [$id => $values];
-        }), $detaching);
+        return $this->sync((new BaseCollection($this->parseIds($ids)))->mapWithKeys(fn ($id) => [$id => $values]), $detaching);
     }
 
     /**
@@ -729,9 +727,7 @@ trait InteractsWithPivotTable
      */
     protected function castKeys(array $keys)
     {
-        return array_map(function ($v) {
-            return $this->castKey($v);
-        }, $keys);
+        return array_map(fn ($v) => $this->castKey($v), $keys);
     }
 
     /**

@@ -28,8 +28,6 @@ class PaginationState
 
         Paginator::queryStringResolver(fn () => $app['request']->query());
 
-        CursorPaginator::currentCursorResolver(function ($cursorName = 'cursor') use ($app) {
-            return Cursor::fromEncoded($app['request']->input($cursorName));
-        });
+        CursorPaginator::currentCursorResolver(fn ($cursorName = 'cursor') => Cursor::fromEncoded($app['request']->input($cursorName)));
     }
 }

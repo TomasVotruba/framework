@@ -808,9 +808,7 @@ class Mailable implements MailableContract, Renderable
     {
         if (is_array($recipient)) {
             if (array_values($recipient) === $recipient) {
-                return (object) array_map(function ($email) {
-                    return ['email' => $email];
-                }, $recipient);
+                return (object) array_map(fn ($email) => ['email' => $email], $recipient);
             }
 
             return (object) $recipient;
@@ -1470,9 +1468,7 @@ class Mailable implements MailableContract, Renderable
      */
     public function assertSeeInOrderInHtml($strings, $escape = true)
     {
-        $strings = $escape ? array_map(function ($string) {
-            return EncodedHtmlString::convert($string, withQuote: true);
-        }, $strings) : $strings;
+        $strings = $escape ? array_map(fn ($string) => EncodedHtmlString::convert($string, withQuote: true), $strings) : $strings;
 
         [$html] = $this->renderForAssertions();
 

@@ -105,9 +105,7 @@ class FoundationServiceProvider extends AggregateServiceProvider
      */
     public function registerConsoleSchedule()
     {
-        $this->app->singleton(Schedule::class, function ($app) {
-            return $app->make(ConsoleKernel::class)->resolveConsoleSchedule();
-        });
+        $this->app->singleton(Schedule::class, fn ($app) => $app->make(ConsoleKernel::class)->resolveConsoleSchedule());
     }
 
     /**
@@ -176,17 +174,13 @@ class FoundationServiceProvider extends AggregateServiceProvider
      */
     public function registerRequestSignatureValidation()
     {
-        Request::macro('hasValidSignature', function ($absolute = true) {
-            return URL::hasValidSignature($this, $absolute);
-        });
+        Request::macro('hasValidSignature', fn ($absolute = true) => URL::hasValidSignature($this, $absolute));
 
         Request::macro('hasValidRelativeSignature', function () {
             return URL::hasValidSignature($this, $absolute = false);
         });
 
-        Request::macro('hasValidSignatureWhileIgnoring', function ($ignoreQuery = [], $absolute = true) {
-            return URL::hasValidSignature($this, $absolute, $ignoreQuery);
-        });
+        Request::macro('hasValidSignatureWhileIgnoring', fn ($ignoreQuery = [], $absolute = true) => URL::hasValidSignature($this, $absolute, $ignoreQuery));
 
         Request::macro('hasValidRelativeSignatureWhileIgnoring', function ($ignoreQuery = []) {
             return URL::hasValidSignature($this, $absolute = false, $ignoreQuery);

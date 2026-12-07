@@ -1247,9 +1247,7 @@ class PendingRequest
 
                 return $e;
             })
-            ->then(function (Response|Throwable $response) use ($method, $url, $options, $attempt) {
-                return $this->handlePromiseResponse($response, $method, $url, $options, $attempt);
-            });
+            ->then(fn (Response|Throwable $response) => $this->handlePromiseResponse($response, $method, $url, $options, $attempt));
     }
 
     /**
@@ -1710,11 +1708,7 @@ class PendingRequest
      */
     public function buildBeforeSendingHandler()
     {
-        return function ($handler) {
-            return function ($request, $options) use ($handler) {
-                return $handler($this->runBeforeSendingCallbacks($request, $options), $options);
-            };
-        };
+        return fn ($handler) => fn ($request, $options) => $handler($this->runBeforeSendingCallbacks($request, $options), $options);
     }
 
     /**

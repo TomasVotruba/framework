@@ -269,19 +269,15 @@ class LogManager implements LoggerInterface
         }
 
         $handlers = (new Collection($config['channels']))
-            ->flatMap(function ($channel) {
-                return $channel instanceof LoggerInterface
-                    ? $channel->getHandlers()
-                    : $this->channel($channel)->getHandlers();
-            })
+            ->flatMap(fn ($channel) => $channel instanceof LoggerInterface
+                ? $channel->getHandlers()
+                : $this->channel($channel)->getHandlers())
             ->all();
 
         $processors = (new Collection($config['channels']))
-            ->flatMap(function ($channel) {
-                return $channel instanceof LoggerInterface
-                    ? $channel->getProcessors()
-                    : $this->channel($channel)->getProcessors();
-            })
+            ->flatMap(fn ($channel) => $channel instanceof LoggerInterface
+                ? $channel->getProcessors()
+                : $this->channel($channel)->getProcessors())
             ->all();
 
         if ($config['ignore_exceptions'] ?? false) {

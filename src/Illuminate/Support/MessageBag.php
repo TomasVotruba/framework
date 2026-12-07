@@ -212,9 +212,7 @@ class MessageBag implements Jsonable, JsonSerializable, MessageBagContract, Mess
     {
         return (new Collection($this->messages))
             ->filter(fn ($messages, $messageKey) => Str::is($key, $messageKey))
-            ->map(function ($messages, $messageKey) use ($format) {
-                return $this->transform($messages, $this->checkFormat($format), $messageKey);
-            })
+            ->map(fn ($messages, $messageKey) => $this->transform($messages, $this->checkFormat($format), $messageKey))
             ->all();
     }
 
@@ -276,12 +274,11 @@ class MessageBag implements Jsonable, JsonSerializable, MessageBagContract, Mess
         }
 
         return (new Collection((array) $messages))
-            ->map(function ($message) use ($format, $messageKey) {
+            ->map(
                 // We will simply spin through the given messages and transform each one
                 // replacing the :message place holder with the real message allowing
                 // the messages to be easily formatted to each developer's desires.
-                return str_replace([':message', ':key'], [$message, $messageKey], $format);
-            })->all();
+                fn ($message) => str_replace([':message', ':key'], [$message, $messageKey], $format))->all();
     }
 
     /**

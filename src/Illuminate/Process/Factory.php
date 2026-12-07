@@ -177,9 +177,7 @@ class Factory
         $callback = $callback instanceof Closure ? $callback : fn ($process) => $process->command === $callback;
 
         PHPUnit::assertTrue(
-            (new Collection($this->recorded))->contains(function ($pair) use ($callback) {
-                return $callback($pair[0], $pair[1]);
-            }),
+            (new Collection($this->recorded))->contains(fn ($pair) => $callback($pair[0], $pair[1])),
             'An expected process was not invoked.'
         );
 
@@ -255,9 +253,7 @@ class Factory
         $callback = $callback instanceof Closure ? $callback : fn ($process) => $process->command === $callback;
 
         PHPUnit::assertTrue(
-            (new Collection($this->recorded))->doesntContain(function ($pair) use ($callback) {
-                return $callback($pair[0], $pair[1]);
-            }),
+            (new Collection($this->recorded))->doesntContain(fn ($pair) => $callback($pair[0], $pair[1])),
             'An unexpected process was invoked.'
         );
 

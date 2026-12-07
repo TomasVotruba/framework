@@ -995,13 +995,9 @@ class FilesystemAdapter implements CloudFilesystemContract
     public function files($directory = null, $recursive = false)
     {
         return $this->driver->listContents($directory ?? '', $recursive)
-            ->filter(function (StorageAttributes $attributes) {
-                return $attributes->isFile();
-            })
+            ->filter(fn (StorageAttributes $attributes) => $attributes->isFile())
             ->sortByPath()
-            ->map(function (StorageAttributes $attributes) {
-                return $attributes->path();
-            })
+            ->map(fn (StorageAttributes $attributes) => $attributes->path())
             ->toArray();
     }
 
@@ -1026,12 +1022,8 @@ class FilesystemAdapter implements CloudFilesystemContract
     public function directories($directory = null, $recursive = false)
     {
         return $this->driver->listContents($directory ?? '', $recursive)
-            ->filter(function (StorageAttributes $attributes) {
-                return $attributes->isDir();
-            })
-            ->map(function (StorageAttributes $attributes) {
-                return $attributes->path();
-            })
+            ->filter(fn (StorageAttributes $attributes) => $attributes->isDir())
+            ->map(fn (StorageAttributes $attributes) => $attributes->path())
             ->toArray();
     }
 

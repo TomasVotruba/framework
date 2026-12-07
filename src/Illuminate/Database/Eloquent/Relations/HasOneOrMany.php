@@ -387,9 +387,7 @@ abstract class HasOneOrMany extends Relation
      */
     public function saveQuietly(Model $model)
     {
-        return Model::withoutEvents(function () use ($model) {
-            return $this->save($model);
-        });
+        return Model::withoutEvents(fn () => $this->save($model));
     }
 
     /**
@@ -415,9 +413,7 @@ abstract class HasOneOrMany extends Relation
      */
     public function saveManyQuietly($models)
     {
-        return Model::withoutEvents(function () use ($models) {
-            return $this->saveMany($models);
-        });
+        return Model::withoutEvents(fn () => $this->saveMany($models));
     }
 
     /**

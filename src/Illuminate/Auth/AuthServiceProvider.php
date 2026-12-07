@@ -56,9 +56,7 @@ class AuthServiceProvider extends ServiceProvider
      */
     protected function registerAccessGate()
     {
-        $this->app->singleton(GateContract::class, function ($app) {
-            return new Gate($app, fn () => call_user_func($app['auth']->userResolver()));
-        });
+        $this->app->singleton(GateContract::class, fn ($app) => new Gate($app, fn () => call_user_func($app['auth']->userResolver())));
     }
 
     /**
@@ -68,13 +66,11 @@ class AuthServiceProvider extends ServiceProvider
      */
     protected function registerRequirePassword()
     {
-        $this->app->bind(RequirePassword::class, function ($app) {
-            return new RequirePassword(
-                $app[ResponseFactory::class],
-                $app[UrlGenerator::class],
-                $app['config']->get('auth.password_timeout')
-            );
-        });
+        $this->app->bind(RequirePassword::class, fn ($app) => new RequirePassword(
+            $app[ResponseFactory::class],
+            $app[UrlGenerator::class],
+            $app['config']->get('auth.password_timeout')
+        ));
     }
 
     /**
@@ -85,9 +81,7 @@ class AuthServiceProvider extends ServiceProvider
     protected function registerRequestRebindHandler()
     {
         $this->app->rebinding('request', function ($app, $request) {
-            $request->setUserResolver(function ($guard = null) use ($app) {
-                return call_user_func($app['auth']->userResolver(), $guard);
-            });
+            $request->setUserResolver(fn ($guard = null) => call_user_func($app['auth']->userResolver(), $guard));
         });
     }
 

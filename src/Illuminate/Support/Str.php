@@ -1613,11 +1613,9 @@ class Str
             if (str_contains($lowercaseWord, '-')) {
                 $hyphenatedWords = explode('-', $lowercaseWord);
 
-                $hyphenatedWords = array_map(function ($part) use ($minorWords) {
-                    return (in_array($part, $minorWords) && mb_strlen($part) <= 3)
-                        ? $part
-                        : mb_strtoupper(mb_substr($part, 0, 1)).mb_substr($part, 1);
-                }, $hyphenatedWords);
+                $hyphenatedWords = array_map(fn ($part) => (in_array($part, $minorWords) && mb_strlen($part) <= 3)
+                    ? $part
+                    : mb_strtoupper(mb_substr($part, 0, 1)).mb_substr($part, 1), $hyphenatedWords);
 
                 $words[$i] = implode('-', $hyphenatedWords);
             } else {
@@ -2023,9 +2021,7 @@ class Str
     {
         $pattern = '/(^|['.preg_quote($separators, '/').'])(\p{Ll})/u';
 
-        return preg_replace_callback($pattern, function ($matches) {
-            return $matches[1].mb_strtoupper($matches[2]);
-        }, $string);
+        return preg_replace_callback($pattern, fn ($matches) => $matches[1].mb_strtoupper($matches[2]), $string);
     }
 
     /**

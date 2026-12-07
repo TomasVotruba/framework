@@ -103,9 +103,7 @@ class DynamoDbStore implements LockProvider, Store
             return [];
         }
 
-        $prefixedKeys = array_map(function ($key) {
-            return $this->prefix.$key;
-        }, $keys);
+        $prefixedKeys = array_map(fn ($key) => $this->prefix.$key, $keys);
 
         $response = $this->dynamo->batchGetItem([
             'RequestItems' => [
@@ -197,23 +195,21 @@ class DynamoDbStore implements LockProvider, Store
 
         $this->dynamo->batchWriteItem([
             'RequestItems' => [
-                $this->table => (new Collection($values))->map(function ($value, $key) use ($expiration) {
-                    return [
-                        'PutRequest' => [
-                            'Item' => [
-                                $this->keyAttribute => [
-                                    'S' => $this->prefix.$key,
-                                ],
-                                $this->valueAttribute => [
-                                    $this->type($value) => $this->serialize($value),
-                                ],
-                                $this->expirationAttribute => [
-                                    'N' => (string) $expiration,
-                                ],
+                $this->table => (new Collection($values))->map(fn ($value, $key) => [
+                    'PutRequest' => [
+                        'Item' => [
+                            $this->keyAttribute => [
+                                'S' => $this->prefix.$key,
+                            ],
+                            $this->valueAttribute => [
+                                $this->type($value) => $this->serialize($value),
+                            ],
+                            $this->expirationAttribute => [
+                                'N' => (string) $expiration,
                             ],
                         ],
-                    ];
-                })->values()->all(),
+                    ],
+                ])->values()->all(),
             ],
         ]);
 

@@ -488,11 +488,9 @@ class SqlServerGrammar extends Grammar
         $sql .= 'on '.$on.' ';
 
         if ($update) {
-            $update = (new Collection($update))->map(function ($value, $key) {
-                return is_numeric($key)
-                    ? $this->wrap($value).' = '.$this->wrap('laravel_source.'.$value)
-                    : $this->wrap($key).' = '.$this->parameter($value);
-            })->implode(', ');
+            $update = (new Collection($update))->map(fn ($value, $key) => is_numeric($key)
+                ? $this->wrap($value).' = '.$this->wrap('laravel_source.'.$value)
+                : $this->wrap($key).' = '.$this->parameter($value))->implode(', ');
 
             $sql .= 'when matched then update set '.$update.' ';
         }

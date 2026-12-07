@@ -20,11 +20,7 @@ class BusServiceProvider extends ServiceProvider implements DeferrableProvider
      */
     public function register()
     {
-        $this->app->singleton(Dispatcher::class, function ($app) {
-            return new Dispatcher($app, function ($connection = null) {
-                return Container::getInstance()->make(QueueFactoryContract::class)->connection($connection);
-            });
-        });
+        $this->app->singleton(Dispatcher::class, fn ($app) => new Dispatcher($app, fn ($connection = null) => Container::getInstance()->make(QueueFactoryContract::class)->connection($connection)));
 
         $this->registerBatchServices();
 
@@ -52,13 +48,11 @@ class BusServiceProvider extends ServiceProvider implements DeferrableProvider
                 : $app->make(DatabaseBatchRepository::class);
         });
 
-        $this->app->singleton(DatabaseBatchRepository::class, function ($app) {
-            return new DatabaseBatchRepository(
-                $app->make(BatchFactory::class),
-                $app->make('db')->connection($app->config->get('queue.batching.database')),
-                $app->config->get('queue.batching.table', 'job_batches')
-            );
-        });
+        $this->app->singleton(DatabaseBatchRepository::class, fn ($app) => new DatabaseBatchRepository(
+            $app->make(BatchFactory::class),
+            $app->make('db')->connection($app->config->get('queue.batching.database')),
+            $app->config->get('queue.batching.table', 'job_batches')
+        ));
 
         $this->app->singleton(DynamoBatchRepository::class, function ($app) {
             $config = $app->config->get('queue.batching');

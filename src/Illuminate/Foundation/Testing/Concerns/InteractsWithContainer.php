@@ -239,9 +239,7 @@ trait InteractsWithContainer
             $this->originalMix = app(Mix::class);
         }
 
-        $this->swap(Mix::class, function () {
-            return new HtmlString('');
-        });
+        $this->swap(Mix::class, fn () => new HtmlString(''));
 
         return $this;
     }

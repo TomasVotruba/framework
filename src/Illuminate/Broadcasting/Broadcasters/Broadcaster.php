@@ -283,9 +283,7 @@ abstract class Broadcaster implements BroadcasterContract
      */
     protected function formatChannels(array $channels)
     {
-        return array_map(function ($channel) {
-            return (string) $channel;
-        }, $channels);
+        return array_map(fn ($channel) => (string) $channel, $channels);
     }
 
     /**
@@ -312,11 +310,9 @@ abstract class Broadcaster implements BroadcasterContract
      */
     protected function normalizeChannelHandlerToCallable($callback)
     {
-        return is_callable($callback) ? $callback : function (...$args) use ($callback) {
-            return Container::getInstance()
-                ->make($callback)
-                ->join(...$args);
-        };
+        return is_callable($callback) ? $callback : fn (...$args) => Container::getInstance()
+            ->make($callback)
+            ->join(...$args);
     }
 
     /**

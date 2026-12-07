@@ -368,9 +368,7 @@ class BusFake implements Fake, QueueingDispatcher
 
             $command = get_class($instance);
 
-            $callback = function ($job) use ($instance) {
-                return serialize($this->resetChainPropertiesToDefaults($job)) === serialize($instance);
-            };
+            $callback = (fn ($job) => serialize($this->resetChainPropertiesToDefaults($job)) === serialize($instance));
         }
 
         PHPUnit::assertTrue(
@@ -817,11 +815,9 @@ class BusFake implements Fake, QueueingDispatcher
         }
 
         return (new Collection($this->jobsToFake))
-            ->contains(function ($job) use ($command) {
-                return $job instanceof Closure
-                    ? $job($command)
-                    : $job === get_class($command);
-            });
+            ->contains(fn ($job) => $job instanceof Closure
+                ? $job($command)
+                : $job === get_class($command));
     }
 
     /**
@@ -833,11 +829,9 @@ class BusFake implements Fake, QueueingDispatcher
     protected function shouldDispatchCommand($command)
     {
         return (new Collection($this->jobsToDispatch))
-            ->contains(function ($job) use ($command) {
-                return $job instanceof Closure
-                    ? $job($command)
-                    : $job === get_class($command);
-            });
+            ->contains(fn ($job) => $job instanceof Closure
+                ? $job($command)
+                : $job === get_class($command));
     }
 
     /**

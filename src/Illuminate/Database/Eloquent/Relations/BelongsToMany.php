@@ -1489,9 +1489,7 @@ class BelongsToMany extends Relation
      */
     public function saveQuietly(Model $model, array $pivotAttributes = [], $touch = true)
     {
-        return Model::withoutEvents(function () use ($model, $pivotAttributes, $touch) {
-            return $this->save($model, $pivotAttributes, $touch);
-        });
+        return Model::withoutEvents(fn () => $this->save($model, $pivotAttributes, $touch));
     }
 
     /**
@@ -1523,9 +1521,7 @@ class BelongsToMany extends Relation
      */
     public function saveManyQuietly($models, array $pivotAttributes = [])
     {
-        return Model::withoutEvents(function () use ($models, $pivotAttributes) {
-            return $this->saveMany($models, $pivotAttributes);
-        });
+        return Model::withoutEvents(fn () => $this->saveMany($models, $pivotAttributes));
     }
 
     /**

@@ -249,9 +249,7 @@ class Arr
     {
         $values = (array) $values;
 
-        return array_filter($array, function ($value) use ($values, $strict) {
-            return ! in_array($value, $values, $strict);
-        });
+        return array_filter($array, fn ($value) => ! in_array($value, $values, $strict));
     }
 
     /**
@@ -765,9 +763,7 @@ class Arr
     {
         $values = (array) $values;
 
-        return array_filter($array, function ($value) use ($values, $strict) {
-            return in_array($value, $values, $strict);
-        });
+        return array_filter($array, fn ($value) => in_array($value, $values, $strict));
     }
 
     /**

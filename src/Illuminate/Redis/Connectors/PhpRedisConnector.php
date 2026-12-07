@@ -28,11 +28,9 @@ class PhpRedisConnector implements Connector
             $formattedOptions['prefix'] = $config['prefix'];
         }
 
-        $connector = function () use ($config, $options, $formattedOptions) {
-            return $this->createClient(array_merge(
-                $config, $options, $formattedOptions
-            ));
-        };
+        $connector = (fn () => $this->createClient(array_merge(
+            $config, $options, $formattedOptions
+        )));
 
         return new PhpRedisConnection($connector(), $connector, $config);
     }

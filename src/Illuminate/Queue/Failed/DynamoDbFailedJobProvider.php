@@ -110,18 +110,16 @@ class DynamoDbFailedJobProvider implements FailedJobProviderInterface
 
         return (new Collection($results['Items']))
             ->sortByDesc(fn ($result) => (int) $result['failed_at']['N'])
-            ->map(function ($result) {
-                return (object) [
-                    'id' => $result['uuid']['S'],
-                    'connection' => $result['connection']['S'],
-                    'queue' => $result['queue']['S'],
-                    'payload' => $result['payload']['S'],
-                    'exception' => $result['exception']['S'],
-                    'failed_at' => Carbon::createFromTimestamp(
-                        (int) $result['failed_at']['N'], date_default_timezone_get()
-                    )->format(DateTimeInterface::ISO8601),
-                ];
-            })
+            ->map(fn ($result) => (object) [
+                'id' => $result['uuid']['S'],
+                'connection' => $result['connection']['S'],
+                'queue' => $result['queue']['S'],
+                'payload' => $result['payload']['S'],
+                'exception' => $result['exception']['S'],
+                'failed_at' => Carbon::createFromTimestamp(
+                    (int) $result['failed_at']['N'], date_default_timezone_get()
+                )->format(DateTimeInterface::ISO8601),
+            ])
             ->all();
     }
 

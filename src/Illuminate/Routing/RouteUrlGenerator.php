@@ -293,11 +293,9 @@ class RouteUrlGenerator
         // Any remaining values in $parameters are unnamed query string parameters...
         $parameters = array_merge($namedParameters, $namedQueryParameters, $parameters);
 
-        $parameters = Collection::wrap($parameters)->map(function ($value, $key) use ($route) {
-            return $value instanceof UrlRoutable && $route->bindingFieldFor($key)
-                    ? $value->{$route->bindingFieldFor($key)}
-                    : $value;
-        })->all();
+        $parameters = Collection::wrap($parameters)->map(fn ($value, $key) => $value instanceof UrlRoutable && $route->bindingFieldFor($key)
+                ? $value->{$route->bindingFieldFor($key)}
+                : $value)->all();
 
         array_walk_recursive($parameters, function (&$item) {
             $item = enum_value($item);

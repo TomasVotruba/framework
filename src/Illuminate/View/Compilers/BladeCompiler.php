@@ -417,9 +417,7 @@ class BladeCompiler extends Compiler implements CompilerInterface
      */
     protected function storeVerbatimBlocks($value)
     {
-        return preg_replace_callback('/(?<!@)@verbatim(\s*)(.*?)@endverbatim/s', function ($matches) {
-            return $matches[1].$this->storeRawBlock($matches[2]);
-        }, $value);
+        return preg_replace_callback('/(?<!@)@verbatim(\s*)(.*?)@endverbatim/s', fn ($matches) => $matches[1].$this->storeRawBlock($matches[2]), $value);
     }
 
     /**
@@ -430,9 +428,7 @@ class BladeCompiler extends Compiler implements CompilerInterface
      */
     protected function storePhpBlocks($value)
     {
-        return preg_replace_callback('/(?<!@)@php(.*?)@endphp/s', function ($matches) {
-            return $this->storeRawBlock("<?php{$matches[1]}?>");
-        }, $value);
+        return preg_replace_callback('/(?<!@)@php(.*?)@endphp/s', fn ($matches) => $this->storeRawBlock("<?php{$matches[1]}?>"), $value);
     }
 
     /**
@@ -473,9 +469,7 @@ class BladeCompiler extends Compiler implements CompilerInterface
      */
     protected function restoreRawContent($result)
     {
-        $result = preg_replace_callback('/'.$this->getRawPlaceholder('(\d+)').'/', function ($matches) {
-            return $this->rawBlocks[$matches[1]];
-        }, $result);
+        $result = preg_replace_callback('/'.$this->getRawPlaceholder('(\d+)').'/', fn ($matches) => $this->rawBlocks[$matches[1]], $result);
 
         $this->rawBlocks = [];
 
@@ -737,27 +731,19 @@ class BladeCompiler extends Compiler implements CompilerInterface
     {
         $this->conditions[$name] = $callback;
 
-        $this->directive($name, function ($expression) use ($name) {
-            return $expression !== ''
-                ? "<?php if (\Illuminate\Support\Facades\Blade::check('{$name}', {$expression})): ?>"
-                : "<?php if (\Illuminate\Support\Facades\Blade::check('{$name}')): ?>";
-        });
+        $this->directive($name, fn ($expression) => $expression !== ''
+            ? "<?php if (\Illuminate\Support\Facades\Blade::check('{$name}', {$expression})): ?>"
+            : "<?php if (\Illuminate\Support\Facades\Blade::check('{$name}')): ?>");
 
-        $this->directive('unless'.$name, function ($expression) use ($name) {
-            return $expression !== ''
-                ? "<?php if (! \Illuminate\Support\Facades\Blade::check('{$name}', {$expression})): ?>"
-                : "<?php if (! \Illuminate\Support\Facades\Blade::check('{$name}')): ?>";
-        });
+        $this->directive('unless'.$name, fn ($expression) => $expression !== ''
+            ? "<?php if (! \Illuminate\Support\Facades\Blade::check('{$name}', {$expression})): ?>"
+            : "<?php if (! \Illuminate\Support\Facades\Blade::check('{$name}')): ?>");
 
-        $this->directive('else'.$name, function ($expression) use ($name) {
-            return $expression !== ''
-                ? "<?php elseif (\Illuminate\Support\Facades\Blade::check('{$name}', {$expression})): ?>"
-                : "<?php elseif (\Illuminate\Support\Facades\Blade::check('{$name}')): ?>";
-        });
+        $this->directive('else'.$name, fn ($expression) => $expression !== ''
+            ? "<?php elseif (\Illuminate\Support\Facades\Blade::check('{$name}', {$expression})): ?>"
+            : "<?php elseif (\Illuminate\Support\Facades\Blade::check('{$name}')): ?>");
 
-        $this->directive('end'.$name, function () {
-            return '<?php endif; ?>';
-        });
+        $this->directive('end'.$name, fn () => '<?php endif; ?>');
     }
 
     /**
@@ -916,15 +902,11 @@ class BladeCompiler extends Compiler implements CompilerInterface
     {
         $alias = $alias ?: Arr::last(explode('.', $path));
 
-        $this->directive($alias, function ($expression) use ($path) {
-            return $expression
-                ? "<?php \$__env->startComponent('{$path}', {$expression}); ?>"
-                : "<?php \$__env->startComponent('{$path}'); ?>";
-        });
+        $this->directive($alias, fn ($expression) => $expression
+            ? "<?php \$__env->startComponent('{$path}', {$expression}); ?>"
+            : "<?php \$__env->startComponent('{$path}'); ?>");
 
-        $this->directive('end'.$alias, function ($expression) {
-            return '<?php echo $__env->renderComponent(); ?>';
-        });
+        $this->directive('end'.$alias, fn ($expression) => '<?php echo $__env->renderComponent(); ?>');
     }
 
     /**

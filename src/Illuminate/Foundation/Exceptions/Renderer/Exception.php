@@ -121,9 +121,7 @@ class Exception
     public function frames()
     {
         return once(function () {
-            $classMap = array_map(function ($path) {
-                return (string) realpath($path);
-            }, array_values(ClassLoader::getRegisteredLoaders())[0]->getClassMap());
+            $classMap = array_map(fn ($path) => (string) realpath($path), array_values(ClassLoader::getRegisteredLoaders())[0]->getClassMap());
 
             $trace = $this->exception->getTrace();
 
@@ -207,9 +205,7 @@ class Exception
      */
     public function requestHeaders()
     {
-        return array_map(function (array $header) {
-            return implode(', ', $header);
-        }, $this->request()->headers->all());
+        return array_map(fn (array $header) => implode(', ', $header), $this->request()->headers->all());
     }
 
     /**
@@ -240,9 +236,7 @@ class Exception
         return $route ? array_filter([
             'controller' => $route->getActionName(),
             'route name' => $route->getName() ?: null,
-            'middleware' => implode(', ', array_map(function ($middleware) {
-                return $middleware instanceof Closure ? 'Closure' : $middleware;
-            }, $route->gatherMiddleware())),
+            'middleware' => implode(', ', array_map(fn ($middleware) => $middleware instanceof Closure ? 'Closure' : $middleware, $route->gatherMiddleware())),
         ]) : [];
     }
 

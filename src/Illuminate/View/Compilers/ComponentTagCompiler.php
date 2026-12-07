@@ -226,9 +226,7 @@ class ComponentTagCompiler
 
         [$data, $attributes] = $this->partitionDataAndAttributes($class, $attributes);
 
-        $data = $data->mapWithKeys(function ($value, $key) {
-            return [Str::camel($key) => $value];
-        });
+        $data = $data->mapWithKeys(fn ($value, $key) => [Str::camel($key) => $value]);
 
         // If the component doesn't exist as a class, we'll assume it's a class-less
         // component and pass the component as a view parameter to the data so it
@@ -356,9 +354,7 @@ class ComponentTagCompiler
     protected function guessAnonymousComponentUsingNamespaces(Factory $viewFactory, string $component)
     {
         return (new Collection($this->blade->getAnonymousComponentNamespaces()))
-            ->filter(function ($directory, $prefix) use ($component) {
-                return Str::startsWith($component, $prefix.'::');
-            })
+            ->filter(fn ($directory, $prefix) => Str::startsWith($component, $prefix.'::'))
             ->prepend('components', $component)
             ->reduce(function ($carry, $directory, $prefix) use ($component, $viewFactory) {
                 if (! is_null($carry)) {
@@ -430,9 +426,7 @@ class ComponentTagCompiler
      */
     public function formatClassName(string $component)
     {
-        $componentPieces = array_map(function ($componentPiece) {
-            return ucfirst(Str::camel($componentPiece));
-        }, explode('.', $component));
+        $componentPieces = array_map(fn ($componentPiece) => ucfirst(Str::camel($componentPiece)), explode('.', $component));
 
         return implode('\\', $componentPieces);
     }
@@ -645,9 +639,7 @@ class ComponentTagCompiler
     {
         $pattern = "/\s\:\\\$(\w+)/x";
 
-        return preg_replace_callback($pattern, function (array $matches) {
-            return " :{$matches[1]}=\"\${$matches[1]}\"";
-        }, $value);
+        return preg_replace_callback($pattern, fn (array $matches) => " :{$matches[1]}=\"\${$matches[1]}\"", $value);
     }
 
     /**
@@ -768,11 +760,9 @@ class ComponentTagCompiler
     protected function attributesToString(array $attributes, $escapeBound = true)
     {
         return (new Collection($attributes))
-            ->map(function (string $value, string $attribute) use ($escapeBound) {
-                return $escapeBound && isset($this->boundAttributes[$attribute]) && $value !== 'true' && ! is_numeric($value)
-                    ? "'{$attribute}' => \Illuminate\View\Compilers\BladeCompiler::sanitizeComponentAttribute({$value})"
-                    : "'{$attribute}' => {$value}";
-            })
+            ->map(fn (string $value, string $attribute) => $escapeBound && isset($this->boundAttributes[$attribute]) && $value !== 'true' && ! is_numeric($value)
+                ? "'{$attribute}' => \Illuminate\View\Compilers\BladeCompiler::sanitizeComponentAttribute({$value})"
+                : "'{$attribute}' => {$value}")
             ->implode(',');
     }
 

@@ -73,9 +73,7 @@ class ChannelListCommand extends Command
      */
     protected function forCli($channels)
     {
-        $maxChannelName = $channels->keys()->max(function ($channelName) {
-            return mb_strlen($channelName);
-        });
+        $maxChannelName = $channels->keys()->max(fn ($channelName) => mb_strlen($channelName));
 
         $terminalWidth = self::getTerminalWidth();
 

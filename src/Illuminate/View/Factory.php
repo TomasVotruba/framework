@@ -168,9 +168,7 @@ class Factory implements FactoryContract
      */
     public function first(array $views, $data = [], $mergeData = [])
     {
-        $view = Arr::first($views, function ($view) {
-            return $this->exists($view);
-        });
+        $view = Arr::first($views, fn ($view) => $this->exists($view));
 
         if (! $view) {
             throw new InvalidArgumentException('None of the views in the given array exist.');
@@ -332,9 +330,7 @@ class Factory implements FactoryContract
     {
         $extensions = array_keys($this->extensions);
 
-        return Arr::first($extensions, function ($value) use ($path) {
-            return str_ends_with($path, '.'.$value);
-        });
+        return Arr::first($extensions, fn ($value) => str_ends_with($path, '.'.$value));
     }
 
     /**

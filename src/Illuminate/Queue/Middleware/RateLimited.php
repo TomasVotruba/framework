@@ -73,13 +73,11 @@ class RateLimited
         return $this->handleJob(
             $job,
             $next,
-            Collection::wrap($limiterResponse)->map(function ($limit) {
-                return (object) [
-                    'key' => md5($this->limiterName.$limit->key),
-                    'maxAttempts' => $limit->maxAttempts,
-                    'decaySeconds' => $limit->decaySeconds,
-                ];
-            })->all()
+            Collection::wrap($limiterResponse)->map(fn ($limit) => (object) [
+                'key' => md5($this->limiterName.$limit->key),
+                'maxAttempts' => $limit->maxAttempts,
+                'decaySeconds' => $limit->decaySeconds,
+            ])->all()
         );
     }
 

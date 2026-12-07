@@ -90,9 +90,7 @@ class DatabaseLock extends Lock
         if (! $acquired) {
             $updated = $this->connection->table($this->table)
                 ->where('key', $this->name)
-                ->where(function ($query) {
-                    return $query->where('owner', $this->owner)->orWhere('expiration', '<=', $this->currentTime());
-                })->update([
+                ->where(fn ($query) => $query->where('owner', $this->owner)->orWhere('expiration', '<=', $this->currentTime()))->update([
                     'owner' => $this->owner,
                     'expiration' => $this->expiresAt(),
                 ]);

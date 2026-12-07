@@ -1142,9 +1142,7 @@ class Builder implements BuilderContract
         }
 
         return $this->applyAfterQueryCallbacks(
-            $results->map(function ($value) use ($column) {
-                return $this->model->newFromBuilder([$column => $value])->{$column};
-            })
+            $results->map(fn ($value) => $this->model->newFromBuilder([$column => $value])->{$column})
         );
     }
 
@@ -1293,9 +1291,7 @@ class Builder implements BuilderContract
      */
     public function forceCreate(array $attributes)
     {
-        return $this->model::unguarded(function () use ($attributes) {
-            return $this->newModelInstance()->create(array_merge($this->pendingAttributes, $attributes));
-        });
+        return $this->model::unguarded(fn () => $this->newModelInstance()->create(array_merge($this->pendingAttributes, $attributes)));
     }
 
     /**
@@ -1692,9 +1688,7 @@ class Builder implements BuilderContract
      */
     protected function callNamedScope($scope, array $parameters = [])
     {
-        return $this->callScope(function (...$parameters) use ($scope) {
-            return $this->model->callNamedScope($scope, $parameters);
-        }, $parameters);
+        return $this->callScope(fn (...$parameters) => $this->model->callNamedScope($scope, $parameters), $parameters);
     }
 
     /**
@@ -1942,13 +1936,11 @@ class Builder implements BuilderContract
     protected function createSelectWithConstraint($name)
     {
         return [explode(':', $name)[0], static function ($query) use ($name) {
-            $query->select(array_map(static function ($column) use ($query) {
-                return $query instanceof BelongsToMany
-                    || $query instanceof HasOneOrManyThrough
-                    || ($query instanceof SupportsPartialRelations && $query->isOneOfMany())
-                    ? $query->getRelated()->qualifyColumn($column)
-                    : $column;
-            }, explode(',', explode(':', $name)[1])));
+            $query->select(array_map(static fn ($column) => $query instanceof BelongsToMany
+                || $query instanceof HasOneOrManyThrough
+                || ($query instanceof SupportsPartialRelations && $query->isOneOfMany())
+                ? $query->getRelated()->qualifyColumn($column)
+                : $column, explode(',', explode(':', $name)[1])));
         }];
     }
 

@@ -70,9 +70,7 @@ class PhpRedisConnection extends Connection implements ConnectionContract
             return array_fill(0, count($keys), null);
         }
 
-        return array_map(function ($value) {
-            return $value !== false ? $value : null;
-        }, $result);
+        return array_map(fn ($value) => $value !== false ? $value : null, $result);
     }
 
     /**

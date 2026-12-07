@@ -69,9 +69,7 @@ class EncodedHtmlString extends HtmlString
             $value = $value->value;
         }
 
-        return (static::$encodeUsingFactory ?? function ($value, $doubleEncode) {
-            return static::convert($value, doubleEncode: $doubleEncode);
-        })($value, $this->doubleEncode);
+        return (static::$encodeUsingFactory ?? fn ($value, $doubleEncode) => static::convert($value, doubleEncode: $doubleEncode))($value, $this->doubleEncode);
     }
 
     /**

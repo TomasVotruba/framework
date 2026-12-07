@@ -74,9 +74,7 @@ class Event extends Facade
     public static function fakeExcept($eventsToAllow)
     {
         return static::fake([
-            function ($eventName) use ($eventsToAllow) {
-                return ! in_array($eventName, (array) $eventsToAllow);
-            },
+            fn ($eventName) => ! in_array($eventName, (array) $eventsToAllow),
         ]);
     }
 

@@ -68,9 +68,7 @@ trait ManagesComponents
      */
     public function startComponentFirst(array $names, array $data = [])
     {
-        $name = Arr::first($names, function ($item) {
-            return $this->exists($item);
-        });
+        $name = Arr::first($names, fn ($item) => $this->exists($item));
 
         $this->startComponent($name, $data);
     }

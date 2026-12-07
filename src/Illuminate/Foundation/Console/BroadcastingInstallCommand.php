@@ -402,9 +402,7 @@ class BroadcastingInstallCommand extends Command
             ];
         }
 
-        $filePath = Arr::first($filePaths, function ($path) {
-            return file_exists($path);
-        });
+        $filePath = Arr::first($filePaths, fn ($path) => file_exists($path));
 
         if (! $filePath) {
             $this->components->warn("Could not find file [{$filePaths[0]}]. Skipping automatic Echo configuration.");

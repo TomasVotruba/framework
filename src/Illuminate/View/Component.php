@@ -170,9 +170,7 @@ abstract class Component
             return $this->extractBladeViewFromString($view);
         };
 
-        return $view instanceof Closure ? function (array $data = []) use ($view, $resolver) {
-            return $resolver($view($data));
-        }
+        return $view instanceof Closure ? fn (array $data = []) => $resolver($view($data))
         : $resolver($view);
     }
 
@@ -325,9 +323,7 @@ abstract class Component
      */
     protected function createInvokableVariable(string $method)
     {
-        return new InvokableComponentVariable(function () use ($method) {
-            return $this->{$method}();
-        });
+        return new InvokableComponentVariable(fn () => $this->{$method}());
     }
 
     /**

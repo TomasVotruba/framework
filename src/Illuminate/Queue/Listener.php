@@ -159,9 +159,7 @@ class Listener
             "--sleep={$options->sleep}",
             "--tries={$options->maxTries}",
             $options->force ? '--force' : null,
-        ], function ($value) {
-            return ! is_null($value);
-        });
+        ], fn ($value) => ! is_null($value));
     }
 
     /**

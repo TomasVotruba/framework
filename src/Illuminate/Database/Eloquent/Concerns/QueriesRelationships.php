@@ -287,9 +287,7 @@ trait QueriesRelationships
                     $belongsTo = $this->getBelongsToRelation($relation, $type);
 
                     if ($callback) {
-                        $callback = function ($query) use ($callback, $type) {
-                            return $callback($query, $type);
-                        };
+                        $callback = (fn ($query) => $callback($query, $type));
                     }
 
                     $query->where($this->qualifyColumn($relation->getMorphType()), '=', (new $type)->getMorphClass())
@@ -313,13 +311,11 @@ trait QueriesRelationships
      */
     protected function getBelongsToRelation(MorphTo $relation, $type)
     {
-        $belongsTo = Relation::noConstraints(function () use ($relation, $type) {
-            return $this->model->belongsTo(
-                $type,
-                $relation->getForeignKeyName(),
-                $relation->getOwnerKeyName()
-            );
-        });
+        $belongsTo = Relation::noConstraints(fn () => $this->model->belongsTo(
+            $type,
+            $relation->getForeignKeyName(),
+            $relation->getOwnerKeyName()
+        ));
 
         $relation->replayMacros($belongsTo->getQuery());
 
@@ -1127,13 +1123,9 @@ trait QueriesRelationships
      */
     protected function requalifyWhereTables(array $wheres, string $from, string $to): array
     {
-        return (new BaseCollection($wheres))->map(function ($where) use ($from, $to) {
-            return (new BaseCollection($where))->map(function ($value) use ($from, $to) {
-                return is_string($value) && str_starts_with($value, $from.'.')
-                    ? $to.'.'.Str::afterLast($value, '.')
-                    : $value;
-            });
-        })->toArray();
+        return (new BaseCollection($wheres))->map(fn ($where) => (new BaseCollection($where))->map(fn ($value) => is_string($value) && str_starts_with($value, $from.'.')
+            ? $to.'.'.Str::afterLast($value, '.')
+            : $value))->toArray();
     }
 
     /**
@@ -1165,9 +1157,7 @@ trait QueriesRelationships
      */
     protected function getRelationWithoutConstraints($relation)
     {
-        return Relation::noConstraintsForRelation(function () use ($relation) {
-            return $this->getModel()->{$relation}();
-        });
+        return Relation::noConstraintsForRelation(fn () => $this->getModel()->{$relation}());
     }
 
     /**

@@ -131,11 +131,9 @@ class ScheduleListCommand extends Command
 
         $repeatExpressionSpacing = $this->getRepeatExpressionSpacing($events);
 
-        $events = $events->flatMap(function ($event) use ($terminalWidth, $expressionSpacing, $repeatExpressionSpacing, $timezone) {
-            return (new Collection(CronExpressionTimezoneConverter::forEvent($event, $timezone)))->map(
-                fn ($expression) => $this->listEvent($event, $terminalWidth, $expressionSpacing, $repeatExpressionSpacing, $timezone, $expression),
-            );
-        });
+        $events = $events->flatMap(fn ($event) => (new Collection(CronExpressionTimezoneConverter::forEvent($event, $timezone)))->map(
+            fn ($expression) => $this->listEvent($event, $terminalWidth, $expressionSpacing, $repeatExpressionSpacing, $timezone, $expression),
+        ));
 
         $this->line(
             $events->flatten()->filter()->prepend('')->push('')->toArray(),

@@ -12,9 +12,7 @@ class ImageServiceProvider extends ServiceProvider implements DeferrableProvider
      */
     public function register(): void
     {
-        $this->app->scoped('image', function ($app) {
-            return new ImageManager($app);
-        });
+        $this->app->scoped('image', fn ($app) => new ImageManager($app));
     }
 
     /**

@@ -149,9 +149,7 @@ class ComponentAttributeBag implements Arrayable, ArrayAccess, IteratorAggregate
      */
     public function whereStartsWith($needles)
     {
-        return $this->filter(function ($value, $key) use ($needles) {
-            return Str::startsWith($key, $needles);
-        });
+        return $this->filter(fn ($value, $key) => Str::startsWith($key, $needles));
     }
 
     /**
@@ -162,9 +160,7 @@ class ComponentAttributeBag implements Arrayable, ArrayAccess, IteratorAggregate
      */
     public function whereDoesntStartWith($needles)
     {
-        return $this->filter(function ($value, $key) use ($needles) {
-            return ! Str::startsWith($key, $needles);
-        });
+        return $this->filter(fn ($value, $key) => ! Str::startsWith($key, $needles));
     }
 
     /**
@@ -245,12 +241,10 @@ class ComponentAttributeBag implements Arrayable, ArrayAccess, IteratorAggregate
         }, $attributeDefaults);
 
         [$appendableAttributes, $nonAppendableAttributes] = (new Collection($this->attributes))
-            ->partition(function ($value, $key) use ($attributeDefaults) {
-                return $key === 'class' || $key === 'style' || (
-                    isset($attributeDefaults[$key]) &&
-                    $attributeDefaults[$key] instanceof AppendableAttributeValue
-                );
-            });
+            ->partition(fn ($value, $key) => $key === 'class' || $key === 'style' || (
+                isset($attributeDefaults[$key]) &&
+                $attributeDefaults[$key] instanceof AppendableAttributeValue
+            ));
 
         $attributes = $appendableAttributes->mapWithKeys(function ($value, $key) use ($attributeDefaults, $escape) {
             $defaultsValue = isset($attributeDefaults[$key]) && $attributeDefaults[$key] instanceof AppendableAttributeValue

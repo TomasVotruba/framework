@@ -297,12 +297,10 @@ class Factory
      */
     public static function failedConnection($message = null)
     {
-        return function ($request) use ($message) {
-            return Create::rejectionFor(new ConnectException(
-                $message ?? "cURL error 6: Could not resolve host: {$request->toPsrRequest()->getUri()->getHost()} (see https://curl.haxx.se/libcurl/c/libcurl-errors.html) for {$request->toPsrRequest()->getUri()}.",
-                $request->toPsrRequest(),
-            ));
-        };
+        return fn ($request) => Create::rejectionFor(new ConnectException(
+            $message ?? "cURL error 6: Could not resolve host: {$request->toPsrRequest()->getUri()->getHost()} (see https://curl.haxx.se/libcurl/c/libcurl-errors.html) for {$request->toPsrRequest()->getUri()}.",
+            $request->toPsrRequest(),
+        ));
     }
 
     /**
@@ -328,9 +326,7 @@ class Factory
         $this->recorded = [];
 
         if (is_null($callback)) {
-            $callback = function () {
-                return static::response();
-            };
+            $callback = (fn () => static::response());
         }
 
         if (is_array($callback)) {
@@ -505,9 +501,7 @@ class Factory
         $this->assertSentCount(count($callbacks));
 
         foreach ($callbacks as $index => $url) {
-            $callback = is_callable($url) ? $url : function ($request) use ($url) {
-                return $request->url() == $url;
-            };
+            $callback = is_callable($url) ? $url : fn ($request) => $request->url() == $url;
 
             PHPUnit::assertTrue($callback(
                 $this->recorded[$index][0],

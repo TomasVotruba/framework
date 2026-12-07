@@ -142,11 +142,9 @@ class MigrateCommand extends BaseCommand implements Isolatable
         if (! $this->repositoryExists()) {
             $this->components->info('Preparing database.');
 
-            $this->components->task('Creating migration table', function () {
-                return $this->callSilent('migrate:install', array_filter([
-                    '--database' => $this->option('database'),
-                ])) === 0;
-            });
+            $this->components->task('Creating migration table', fn () => $this->callSilent('migrate:install', array_filter([
+                '--database' => $this->option('database'),
+            ])) === 0);
 
             $this->newLine();
         }

@@ -90,9 +90,7 @@ class AboutCommand extends Command
 
                 return $index === false ? 99 : $index;
             })
-            ->filter(function ($data, $key) {
-                return $this->option('only') ? in_array($this->toSearchKeyword($key), $this->sections()) : true;
-            })
+            ->filter(fn ($data, $key) => $this->option('only') ? in_array($this->toSearchKeyword($key), $this->sections()) : true)
             ->pipe(fn ($data) => $this->display($data));
 
         $this->newLine();
@@ -140,13 +138,11 @@ class AboutCommand extends Command
      */
     protected function displayJson($data)
     {
-        $output = $data->flatMap(function ($data, $section) {
-            return [
-                (new Stringable($section))->snake()->value() => $data->mapWithKeys(fn ($item, $key) => [
-                    $this->toSearchKeyword($item[0]) => value($item[1], true),
-                ]),
-            ];
-        });
+        $output = $data->flatMap(fn ($data, $section) => [
+            (new Stringable($section))->snake()->value() => $data->mapWithKeys(fn ($item, $key) => [
+                $this->toSearchKeyword($item[0]) => value($item[1], true),
+            ]),
+        ]);
 
         $this->output->writeln(strip_tags(json_encode($output)));
     }

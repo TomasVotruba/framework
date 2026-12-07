@@ -389,9 +389,7 @@ abstract class ServiceProvider
             return $paths;
         }
 
-        return (new Collection(static::$publishes))->reduce(function ($paths, $p) {
-            return array_merge($paths, $p);
-        }, []);
+        return (new Collection(static::$publishes))->reduce(fn ($paths, $p) => array_merge($paths, $p), []);
     }
 
     /**

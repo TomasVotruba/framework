@@ -559,9 +559,7 @@ class PendingCommand
             $this->test->expectedChoices,
         );
 
-        $this->app->bind(OutputStyle::class, function () use ($output) {
-            return $output;
-        });
+        $this->app->bind(OutputStyle::class, fn () => $output);
 
         return $output;
     }

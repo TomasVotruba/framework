@@ -66,11 +66,9 @@ class MonitorCommand extends Command
         $queues = $this->parseQueues($this->argument('queues'));
 
         if ($this->option('json')) {
-            $this->output->writeln((new Collection($queues))->map(function ($queue) {
-                return array_merge($queue, [
-                    'status' => str_contains($queue['status'], 'ALERT') ? 'ALERT' : 'OK',
-                ]);
-            })->toJson());
+            $this->output->writeln((new Collection($queues))->map(fn ($queue) => array_merge($queue, [
+                'status' => str_contains($queue['status'], 'ALERT') ? 'ALERT' : 'OK',
+            ]))->toJson());
         } else {
             $this->displaySizes($queues);
         }

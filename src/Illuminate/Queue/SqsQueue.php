@@ -292,9 +292,7 @@ class SqsQueue extends Queue implements QueueContract, ClearableQueue
             $this->createPayload($job, enum_value($queue) ?: $this->default, $data),
             $queue,
             null,
-            function ($payload, $queue) use ($job) {
-                return $this->pushRaw($payload, $queue, $this->getQueueableOptions($job, $queue, $payload));
-            }
+            fn ($payload, $queue) => $this->pushRaw($payload, $queue, $this->getQueueableOptions($job, $queue, $payload))
         );
     }
 
@@ -332,9 +330,7 @@ class SqsQueue extends Queue implements QueueContract, ClearableQueue
             $this->createPayload($job, enum_value($queue) ?: $this->default, $data, $delay),
             $queue,
             $delay,
-            function ($payload, $queue, $delay) use ($job) {
-                return $this->pushRaw($payload, $queue, $this->getQueueableOptions($job, $queue, $payload, $delay));
-            }
+            fn ($payload, $queue, $delay) => $this->pushRaw($payload, $queue, $this->getQueueableOptions($job, $queue, $payload, $delay))
         );
     }
 

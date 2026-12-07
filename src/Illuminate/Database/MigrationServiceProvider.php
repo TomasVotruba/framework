@@ -93,9 +93,7 @@ class MigrationServiceProvider extends ServiceProvider implements DeferrableProv
      */
     protected function registerCreator()
     {
-        $this->app->singleton('migration.creator', function ($app) {
-            return new MigrationCreator($app['files'], $app->basePath('stubs'));
-        });
+        $this->app->singleton('migration.creator', fn ($app) => new MigrationCreator($app['files'], $app->basePath('stubs')));
     }
 
     /**
@@ -119,9 +117,7 @@ class MigrationServiceProvider extends ServiceProvider implements DeferrableProv
      */
     protected function registerMigrateCommand()
     {
-        $this->app->singleton(MigrateCommand::class, function ($app) {
-            return new MigrateCommand($app['migrator'], $app[Dispatcher::class]);
-        });
+        $this->app->singleton(MigrateCommand::class, fn ($app) => new MigrateCommand($app['migrator'], $app[Dispatcher::class]));
     }
 
     /**
@@ -131,9 +127,7 @@ class MigrationServiceProvider extends ServiceProvider implements DeferrableProv
      */
     protected function registerMigrateFreshCommand()
     {
-        $this->app->singleton(FreshCommand::class, function ($app) {
-            return new FreshCommand($app['migrator']);
-        });
+        $this->app->singleton(FreshCommand::class, fn ($app) => new FreshCommand($app['migrator']));
     }
 
     /**
@@ -143,9 +137,7 @@ class MigrationServiceProvider extends ServiceProvider implements DeferrableProv
      */
     protected function registerMigrateInstallCommand()
     {
-        $this->app->singleton(InstallCommand::class, function ($app) {
-            return new InstallCommand($app['migration.repository']);
-        });
+        $this->app->singleton(InstallCommand::class, fn ($app) => new InstallCommand($app['migration.repository']));
     }
 
     /**
@@ -184,9 +176,7 @@ class MigrationServiceProvider extends ServiceProvider implements DeferrableProv
      */
     protected function registerMigrateResetCommand()
     {
-        $this->app->singleton(ResetCommand::class, function ($app) {
-            return new ResetCommand($app['migrator']);
-        });
+        $this->app->singleton(ResetCommand::class, fn ($app) => new ResetCommand($app['migrator']));
     }
 
     /**
@@ -196,9 +186,7 @@ class MigrationServiceProvider extends ServiceProvider implements DeferrableProv
      */
     protected function registerMigrateRollbackCommand()
     {
-        $this->app->singleton(RollbackCommand::class, function ($app) {
-            return new RollbackCommand($app['migrator']);
-        });
+        $this->app->singleton(RollbackCommand::class, fn ($app) => new RollbackCommand($app['migrator']));
     }
 
     /**
@@ -208,9 +196,7 @@ class MigrationServiceProvider extends ServiceProvider implements DeferrableProv
      */
     protected function registerMigrateStatusCommand()
     {
-        $this->app->singleton(StatusCommand::class, function ($app) {
-            return new StatusCommand($app['migrator']);
-        });
+        $this->app->singleton(StatusCommand::class, fn ($app) => new StatusCommand($app['migrator']));
     }
 
     /**

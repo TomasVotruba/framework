@@ -304,9 +304,7 @@ class DatabaseQueue extends Queue implements QueueContract, ClearableQueue
             $this->createPayload($job, $this->getQueue($queue), $data),
             $queue,
             null,
-            function ($payload, $queue) {
-                return $this->pushToDatabase($queue, $payload);
-            }
+            fn ($payload, $queue) => $this->pushToDatabase($queue, $payload)
         );
     }
 
@@ -338,9 +336,7 @@ class DatabaseQueue extends Queue implements QueueContract, ClearableQueue
             $this->createPayload($job, $this->getQueue($queue), $data, $delay),
             $queue,
             $delay,
-            function ($payload, $queue, $delay) {
-                return $this->pushToDatabase($queue, $payload, $delay);
-            }
+            fn ($payload, $queue, $delay) => $this->pushToDatabase($queue, $payload, $delay)
         );
     }
 

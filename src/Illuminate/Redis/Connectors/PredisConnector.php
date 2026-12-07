@@ -49,9 +49,7 @@ class PredisConnector implements Connector
             $clusterSpecificOptions['prefix'] = $config['prefix'];
         }
 
-        $servers = array_map(function ($server) {
-            return is_array($server) ? $this->formatHost($server) : $server;
-        }, array_values($config));
+        $servers = array_map(fn ($server) => is_array($server) ? $this->formatHost($server) : $server, array_values($config));
 
         $options = array_merge($options, $clusterOptions, $clusterSpecificOptions);
 

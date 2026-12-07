@@ -73,9 +73,7 @@ class StatusCommand extends BaseCommand
             $batches = $this->migrator->getRepository()->getMigrationBatches();
 
             $migrations = $this->getStatusFor($ran, $batches)
-                ->when($this->option('pending') !== false, fn ($collection) => $collection->filter(function ($migration) {
-                    return (new Stringable($migration[1]))->contains('Pending');
-                }));
+                ->when($this->option('pending') !== false, fn ($collection) => $collection->filter(fn ($migration) => (new Stringable($migration[1]))->contains('Pending')));
 
             if (count($migrations) > 0) {
                 $this->newLine();

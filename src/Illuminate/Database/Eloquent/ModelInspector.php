@@ -242,9 +242,7 @@ class ModelInspector
         $listeners = $this->app->make('events')->getRawListeners();
 
         // Get the Eloquent observers for this model...
-        $listeners = array_filter($listeners, function ($v, $key) use ($model) {
-            return Str::startsWith($key, 'eloquent.') && Str::endsWith($key, $model::class);
-        }, ARRAY_FILTER_USE_BOTH);
+        $listeners = array_filter($listeners, fn ($v, $key) => Str::startsWith($key, 'eloquent.') && Str::endsWith($key, $model::class), ARRAY_FILTER_USE_BOTH);
 
         // Format listeners Eloquent verb => Observer methods...
         $extractVerb = function ($key) {

@@ -179,9 +179,7 @@ trait ResolvesJsonApiElements
 
         return [
             ...(new Collection($this->filter($this->loadedRelationshipIdentifiers)))
-                ->map(function ($relation) {
-                    return ! is_null($relation) ? $relation : ['data' => null];
-                })->all(),
+                ->map(fn ($relation) => ! is_null($relation) ? $relation : ['data' => null])->all(),
         ];
     }
 

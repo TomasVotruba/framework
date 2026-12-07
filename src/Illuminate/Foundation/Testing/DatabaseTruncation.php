@@ -78,9 +78,7 @@ trait DatabaseTruncation
         (new Collection($this->getAllTablesForConnection($connection, $name)))
             ->when(
                 $this->tablesToTruncate($connection, $name),
-                function (Collection $tables, array $tablesToTruncate) {
-                    return $tables->filter(fn (array $table) => $this->tableExistsIn($table, $tablesToTruncate));
-                },
+                fn (Collection $tables, array $tablesToTruncate) => $tables->filter(fn (array $table) => $this->tableExistsIn($table, $tablesToTruncate)),
                 function (Collection $tables) use ($connection, $name) {
                     $exceptTables = $this->exceptTables($connection, $name);
 

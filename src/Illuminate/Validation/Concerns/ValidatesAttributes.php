@@ -1318,9 +1318,7 @@ trait ValidatesAttributes
 
         $pattern = str_replace('\*', '[^.]*', preg_quote($attribute, '#'));
 
-        return Arr::where(Arr::dot($attributeData), function ($value, $key) use ($pattern) {
-            return (bool) preg_match('#^'.$pattern.'\z#', $key);
-        });
+        return Arr::where(Arr::dot($attributeData), fn ($value, $key) => (bool) preg_match('#^'.$pattern.'\z#', $key));
     }
 
     /**
@@ -1952,9 +1950,7 @@ trait ValidatesAttributes
 
         $attributeData = ValidationData::extractDataFromPath($explicitPath, $this->data);
 
-        $otherValues = Arr::where(Arr::dot($attributeData), function ($value, $key) use ($parameters) {
-            return Str::is($parameters[0], $key);
-        });
+        $otherValues = Arr::where(Arr::dot($attributeData), fn ($value, $key) => Str::is($parameters[0], $key));
 
         return in_array($value, $otherValues, true);
     }
@@ -2920,9 +2916,7 @@ trait ValidatesAttributes
      */
     protected function convertValuesToNull($values)
     {
-        return array_map(function ($value) {
-            return Str::lower($value) === 'null' ? null : $value;
-        }, $values);
+        return array_map(fn ($value) => Str::lower($value) === 'null' ? null : $value, $values);
     }
 
     /**

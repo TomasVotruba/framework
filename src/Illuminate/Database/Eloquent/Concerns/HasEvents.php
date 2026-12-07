@@ -56,10 +56,8 @@ trait HasEvents
         return (new Collection($reflectionClass->getAttributes(ObservedBy::class)))
             ->map(fn ($attribute) => $attribute->getArguments())
             ->flatten()
-            ->when($isEloquentGrandchild, function (Collection $attributes) {
-                return (new Collection(get_parent_class(static::class)::resolveObserveAttributes()))
-                    ->merge($attributes);
-            })
+            ->when($isEloquentGrandchild, fn (Collection $attributes) => (new Collection(get_parent_class(static::class)::resolveObserveAttributes()))
+                ->merge($attributes))
             ->all();
     }
 
@@ -255,9 +253,7 @@ trait HasEvents
     protected function filterModelEventResults($result)
     {
         if (is_array($result)) {
-            $result = array_filter($result, function ($response) {
-                return ! is_null($response);
-            });
+            $result = array_filter($result, fn ($response) => ! is_null($response));
         }
 
         return $result;

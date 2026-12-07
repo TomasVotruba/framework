@@ -14,14 +14,8 @@ class EventServiceProvider extends ServiceProvider
      */
     public function register()
     {
-        $this->app->singleton('events', function ($app) {
-            return (new Dispatcher($app))->setQueueResolver(function () {
-                return app(QueueFactoryContract::class);
-            })->setTransactionManagerResolver(function () {
-                return app()->bound('db.transactions')
-                    ? app('db.transactions')
-                    : null;
-            });
-        });
+        $this->app->singleton('events', fn ($app) => (new Dispatcher($app))->setQueueResolver(fn () => app(QueueFactoryContract::class))->setTransactionManagerResolver(fn () => app()->bound('db.transactions')
+            ? app('db.transactions')
+            : null));
     }
 }

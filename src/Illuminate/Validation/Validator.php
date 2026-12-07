@@ -838,9 +838,7 @@ class Validator implements ValidatorContract
      */
     protected function replaceDotInParameters(array $parameters)
     {
-        return array_map(function ($field) {
-            return static::encodeAttributeWithPlaceholder((string) ($field ?? ''));
-        }, $parameters);
+        return array_map(fn ($field) => static::encodeAttributeWithPlaceholder((string) ($field ?? '')), $parameters);
     }
 
     /**
@@ -850,9 +848,7 @@ class Validator implements ValidatorContract
      */
     protected function replaceAsterisksInParameters(array $parameters, array $keys)
     {
-        return array_map(function ($field) use ($keys) {
-            return vsprintf(str_replace('*', '%s', $field), $keys);
-        }, $parameters);
+        return array_map(fn ($field) => vsprintf(str_replace('*', '%s', $field), $keys), $parameters);
     }
 
     /**
@@ -1304,9 +1300,7 @@ class Validator implements ValidatorContract
     public function setRules(array $rules)
     {
         $rules = (new Collection($rules))
-            ->mapWithKeys(function ($value, $key) {
-                return [static::encodeAttributeWithPlaceholder($key) => $value];
-            })
+            ->mapWithKeys(fn ($value, $key) => [static::encodeAttributeWithPlaceholder($key) => $value])
             ->toArray();
 
         $this->initialRules = $rules;
@@ -1326,9 +1320,7 @@ class Validator implements ValidatorContract
     public function appendRules(array $rules)
     {
         $rules = (new Collection($rules))
-            ->map(function ($value) {
-                return is_string($value) ? explode('|', $value) : $value;
-            })
+            ->map(fn ($value) => is_string($value) ? explode('|', $value) : $value)
             ->all();
 
         return $this->setRules(array_merge_recursive($this->getRulesWithoutPlaceholders(), $rules));
