@@ -463,8 +463,6 @@ class Middleware
     }
 
     /**
-     * Get the global middleware.
-     *
      * @return array
      */
     public function getGlobalMiddleware()
@@ -494,8 +492,6 @@ class Middleware
     }
 
     /**
-     * Get the middleware groups.
-     *
      * @return array
      */
     public function getMiddlewareGroups()
@@ -790,8 +786,6 @@ class Middleware
     }
 
     /**
-     * Get the middleware aliases.
-     *
      * @return array
      */
     public function getMiddlewareAliases()

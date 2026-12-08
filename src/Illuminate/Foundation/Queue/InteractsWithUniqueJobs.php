@@ -28,8 +28,6 @@ trait InteractsWithUniqueJobs
     }
 
     /**
-     * Remove the unique job information from the context.
-     *
      * @param  mixed  $job
      */
     public function removeUniqueJobInformationFromContext($job): void

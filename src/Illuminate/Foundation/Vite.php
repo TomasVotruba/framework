@@ -84,8 +84,6 @@ class Vite implements Htmlable
     protected $preloadTagAttributesResolvers = [];
 
     /**
-     * The preloaded assets.
-     *
      * @var array
      */
     protected $preloadedAssets = [];

@@ -54,8 +54,6 @@ class MemcachedConnector
     }
 
     /**
-     * Create the Memcached instance.
-     *
      * @param  string|null  $connectionId
      * @return \Memcached
      */

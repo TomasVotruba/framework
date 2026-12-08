@@ -103,8 +103,6 @@ class BlueprintState
     }
 
     /**
-     * Get the primary key.
-     *
      * @return \Illuminate\Database\Schema\IndexDefinition|null
      */
     public function getPrimaryKey()
@@ -113,8 +111,6 @@ class BlueprintState
     }
 
     /**
-     * Get the columns.
-     *
      * @return \Illuminate\Database\Schema\ColumnDefinition[]
      */
     public function getColumns()
@@ -123,8 +119,6 @@ class BlueprintState
     }
 
     /**
-     * Get the indexes.
-     *
      * @return \Illuminate\Database\Schema\IndexDefinition[]
      */
     public function getIndexes()
@@ -133,8 +127,6 @@ class BlueprintState
     }
 
     /**
-     * Get the foreign keys.
-     *
      * @return \Illuminate\Database\Schema\ForeignKeyDefinition[]
      */
     public function getForeignKeys()

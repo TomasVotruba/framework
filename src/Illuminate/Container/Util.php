@@ -75,8 +75,6 @@ class Util
     }
 
     /**
-     * Get a contextual attribute from a dependency.
-     *
      * @param  \ReflectionParameter  $dependency
      * @return \ReflectionAttribute|null
      */

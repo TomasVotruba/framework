@@ -247,8 +247,6 @@ trait HasEvents
     }
 
     /**
-     * Filter the model event results.
-     *
      * @param  mixed  $result
      * @return mixed
      */

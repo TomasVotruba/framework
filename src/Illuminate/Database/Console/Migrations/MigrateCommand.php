@@ -200,8 +200,6 @@ class MigrateCommand extends BaseCommand implements Isolatable
     }
 
     /**
-     * Create a missing SQLite database.
-     *
      * @param  string  $path
      * @return bool
      *

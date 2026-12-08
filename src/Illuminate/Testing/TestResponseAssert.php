@@ -159,8 +159,6 @@ class TestResponseAssert
     }
 
     /**
-     * Append a message to an exception.
-     *
      * @param  string  $message
      * @param  \PHPUnit\Framework\ExpectationFailedException  $exception
      * @return \PHPUnit\Framework\ExpectationFailedException

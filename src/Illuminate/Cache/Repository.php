@@ -995,8 +995,6 @@ class Repository implements ArrayAccess, CacheContract
     }
 
     /**
-     * Get the default cache time.
-     *
      * @return int|null
      */
     public function getDefaultCacheTime()

@@ -235,8 +235,6 @@ class StartSession
     }
 
     /**
-     * Get the session lifetime in seconds.
-     *
      * @return int
      */
     protected function getSessionLifetimeInSeconds()

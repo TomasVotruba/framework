@@ -362,8 +362,6 @@ class ValidationExistsRuleTest extends TestCase
     }
 
     /**
-     * Get connection resolver.
-     *
      * @return \Illuminate\Database\ConnectionResolverInterface
      */
     protected function getConnectionResolver()

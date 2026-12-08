@@ -303,8 +303,6 @@ trait ValidatesAttributes
     }
 
     /**
-     * Get the date timestamp.
-     *
      * @param  mixed  $value
      * @return int|null
      */

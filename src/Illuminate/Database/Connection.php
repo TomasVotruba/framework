@@ -1035,8 +1035,6 @@ class Connection implements ConnectionInterface
     }
 
     /**
-     * Handle a query exception.
-     *
      * @param  string  $query
      * @param  array  $bindings
      * @return mixed
@@ -1288,8 +1286,6 @@ class Connection implements ConnectionInterface
     }
 
     /**
-     * Set the record modification state.
-     *
      * @return $this
      */
     public function setRecordModificationState(bool $value)

@@ -270,8 +270,6 @@ class ScheduleListCommand extends Command
     }
 
     /**
-     * Get the next due date for an event.
-     *
      * @param  \Illuminate\Console\Scheduling\Event  $event
      * @return \Illuminate\Support\Carbon
      */
@@ -368,8 +366,6 @@ class ScheduleListCommand extends Command
     }
 
     /**
-     * Get the terminal width.
-     *
      * @return int
      */
     public static function getTerminalWidth()

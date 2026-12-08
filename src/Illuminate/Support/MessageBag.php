@@ -202,8 +202,6 @@ class MessageBag implements Jsonable, JsonSerializable, MessageBagContract, Mess
     }
 
     /**
-     * Get the messages for a wildcard key.
-     *
      * @param  string  $key
      * @param  string|null  $format
      * @return array<string, array<string>>

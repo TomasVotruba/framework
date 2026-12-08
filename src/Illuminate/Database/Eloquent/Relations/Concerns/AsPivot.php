@@ -90,8 +90,6 @@ trait AsPivot
     }
 
     /**
-     * Set the keys for a select query.
-     *
      * @param  \Illuminate\Database\Eloquent\Builder<static>  $query
      * @return \Illuminate\Database\Eloquent\Builder<static>
      */

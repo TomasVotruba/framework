@@ -517,8 +517,6 @@ class RouteListCommand extends Command
     }
 
     /**
-     * Get the terminal width.
-     *
      * @return int
      */
     public static function getTerminalWidth()

@@ -466,8 +466,6 @@ abstract class Queue
     }
 
     /**
-     * Raise the job queueing event.
-     *
      * @param  string|null  $queue
      * @param  \Closure|string|object  $job
      * @param  string  $payload
@@ -484,8 +482,6 @@ abstract class Queue
     }
 
     /**
-     * Raise the job queued event.
-     *
      * @param  string|null  $queue
      * @param  string|int|null  $jobId
      * @param  \Closure|string|object  $job

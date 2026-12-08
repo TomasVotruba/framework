@@ -353,8 +353,6 @@ class FilesystemManager implements FactoryContract
     }
 
     /**
-     * Create a scoped driver.
-     *
      * @return \Illuminate\Contracts\Filesystem\Filesystem
      *
      * @throws \InvalidArgumentException

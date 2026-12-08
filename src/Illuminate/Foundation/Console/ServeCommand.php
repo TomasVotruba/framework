@@ -382,8 +382,6 @@ class ServeCommand extends Command
     }
 
     /**
-     * Flush the output buffer.
-     *
      * @return void
      */
     protected function flushOutputBuffer()

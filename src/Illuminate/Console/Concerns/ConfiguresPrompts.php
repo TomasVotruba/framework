@@ -251,8 +251,6 @@ trait ConfiguresPrompts
     }
 
     /**
-     * Select fallback.
-     *
      * @param  string  $label
      * @param  array<array-key, string>  $options
      * @param  string|int|null  $default

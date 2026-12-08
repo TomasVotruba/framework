@@ -27,8 +27,6 @@ trait TestDatabases
     protected static $originalDatabaseName = null;
 
     /**
-     * Boot a test database.
-     *
      * @return void
      */
     protected function bootTestDatabase()

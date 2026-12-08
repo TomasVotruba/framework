@@ -616,8 +616,6 @@ class Builder
     }
 
     /**
-     * Enable foreign key constraints.
-     *
      * @return bool
      */
     public function enableForeignKeyConstraints()
@@ -628,8 +626,6 @@ class Builder
     }
 
     /**
-     * Disable foreign key constraints.
-     *
      * @return bool
      */
     public function disableForeignKeyConstraints()

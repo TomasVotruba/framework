@@ -101,8 +101,6 @@ class RouteCacheCommand extends Command
     }
 
     /**
-     * Build the route cache file.
-     *
      * @return string
      */
     protected function buildRouteCacheFile(RouteCollection $routes)
