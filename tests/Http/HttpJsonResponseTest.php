@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use InvalidArgumentException;
 use JsonSerializable;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\TestCase;
 use stdClass;
 
@@ -77,6 +78,7 @@ final class HttpJsonResponseTest extends TestCase
     }
 
     #[DataProvider('jsonErrorDataProvider')]
+    #[DoesNotPerformAssertions]
     public function testGracefullyHandledSomeJsonErrorsWithPartialOutputOnError($data): void
     {
         new JsonResponse(['data' => $data], 200, [], JSON_PARTIAL_OUTPUT_ON_ERROR);

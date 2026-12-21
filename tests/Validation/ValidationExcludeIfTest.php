@@ -10,6 +10,7 @@ use Illuminate\Validation\Rules\ExcludeIf;
 use Illuminate\Validation\Validator;
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\TestCase;
 use stdClass;
 
@@ -40,13 +41,12 @@ final class ValidationExcludeIfTest extends TestCase
         $this->assertSame('', (string) $rule);
     }
 
+    #[DoesNotPerformAssertions]
     public function testItAcceptsCallableAndBooleanArguments(): void
     {
         new ExcludeIf(false);
         new ExcludeIf(true);
         new ExcludeIf(fn (): bool => true);
-
-        $this->addToAssertionCount(1);
     }
 
     #[DataProvider('dataProviderItRejectsNonCallableNonBooleanArguments')]
