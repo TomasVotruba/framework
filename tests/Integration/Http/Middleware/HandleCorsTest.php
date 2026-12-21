@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Router;
 use Orchestra\Testbench\TestCase;
 
-class HandleCorsTest extends TestCase
+final class HandleCorsTest extends TestCase
 {
     use ValidatesRequests;
 

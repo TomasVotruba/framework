@@ -12,7 +12,7 @@ use ReflectionClass;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Input\StringInput;
 
-class KernelTest extends TestCase
+final class KernelTest extends TestCase
 {
     public function testItDispatchesTerminatingEvent(): void
     {
