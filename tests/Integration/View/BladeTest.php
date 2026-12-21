@@ -367,6 +367,9 @@ final class BladeTest extends TestCase
 
 class HelloComponent extends Component
 {
+    /**
+     * @var string
+     */
     public $name;
 
     public function __construct(string $name)
