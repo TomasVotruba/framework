@@ -11,6 +11,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use ReflectionMethod;
 
+#[AllowMockObjectsWithoutExpectations]
 final class DatabaseMariaDbSchemaStateTest extends TestCase
 {
     #[AllowMockObjectsWithoutExpectations]

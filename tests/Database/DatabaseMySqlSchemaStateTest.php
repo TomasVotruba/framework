@@ -13,6 +13,7 @@ use PHPUnit\Framework\TestCase;
 use ReflectionMethod;
 use Symfony\Component\Process\Process;
 
+#[AllowMockObjectsWithoutExpectations]
 final class DatabaseMySqlSchemaStateTest extends TestCase
 {
     #[AllowMockObjectsWithoutExpectations]
