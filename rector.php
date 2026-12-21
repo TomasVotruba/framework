@@ -52,7 +52,10 @@ use Rector\PHPUnit\CodeQuality\Rector\ClassMethod\AddKeysExistsAssertForKeyUseRe
 use Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertEqualsOrAssertSameFloatParameterToSpecificMethodsTypeRector;
 use Rector\PHPUnit\CodeQuality\Rector\MethodCall\StringCastAssertStringContainsStringRector;
 use Rector\PHPUnit\CodeQuality\Rector\StmtsAwareInterface\DeclareStrictTypesTestsRector;
+use Rector\PHPUnit\PHPUnit110\Rector\CallLike\AssertContainsOnlyMethodCallRector;
+use Rector\PHPUnit\PHPUnit120\Rector\Class_\AllowMockObjectsForDataProviderRector;
 use Rector\PHPUnit\PHPUnit120\Rector\ClassMethod\ExpressionCreateMockToCreateStubRector;
+use Rector\PHPUnit\PHPUnit60\Rector\ClassMethod\AddDoesNotPerformAssertionToNonAssertingTestRector;
 use Rector\PHPUnit\Set\PHPUnitSetList;
 use Rector\TypeDeclaration\Rector\ArrowFunction\AddArrowFunctionReturnTypeRector;
 use Rector\TypeDeclaration\Rector\Class_\ReturnTypeFromStrictTernaryRector;
@@ -247,7 +250,10 @@ return RectorConfig::configure()
         ...$testsOnlyRules,
         AddClosureNeverReturnTypeRector::class,
         AddClosureVoidReturnTypeWhereNoReturnRector::class,
+        AddDoesNotPerformAssertionToNonAssertingTestRector::class,
         AddMethodCallBasedStrictParamTypeRector::class,
+        AllowMockObjectsForDataProviderRector::class,
+        AssertContainsOnlyMethodCallRector::class,
         ClassOnObjectRector::class,
         CombinedAssignRector::class,
         CompactToVariablesRector::class,
