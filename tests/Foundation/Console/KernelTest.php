@@ -108,7 +108,7 @@ final class KernelTest extends TestCase
         return new Kernel($app, $events);
     }
 
-    protected function getArtisan(Kernel $kernel)
+    protected function getArtisan(Kernel $kernel): mixed
     {
         $method = (new ReflectionClass($kernel))->getMethod('getArtisan');
 
