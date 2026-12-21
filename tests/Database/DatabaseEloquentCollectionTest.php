@@ -14,8 +14,6 @@ use JMac\Testing\Integrations\PHPUnit\VerifiesDoubles;
 use LogicException;
 use PHPUnit\Framework\TestCase;
 
-use function Orchestra\Testbench\phpunit_version_compare;
-
 final class DatabaseEloquentCollectionTest extends TestCase
 {
     use VerifiesDoubles;
@@ -755,11 +753,7 @@ final class DatabaseEloquentCollectionTest extends TestCase
         $user->articles->loadExists('comments');
         $commentsExists = $user->articles->pluck('comments_exists')->toArray();
 
-        if (phpunit_version_compare('11.5.0', '<')) {
-            $this->assertContainsOnly('bool', $commentsExists);
-        } else {
-            $this->assertContainsOnlyBool($commentsExists);
-        }
+        $this->assertContainsOnlyBool($commentsExists);
     }
 
     public function testWithNonScalarKey()
