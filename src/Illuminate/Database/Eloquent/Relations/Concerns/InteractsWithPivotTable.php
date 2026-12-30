@@ -232,12 +232,22 @@ trait InteractsWithPivotTable
     {
         $changes = ['attached' => [], 'updated' => []];
 
+        $attaching = [];
+
         foreach ($records as $id => $attributes) {
             // If the ID is not in the list of existing pivot IDs, we will insert a new pivot
             // record, otherwise, we will just update this existing record on this joining
             // table, so that the developers will easily update these records pain free.
             if (! in_array($id, $current)) {
-                $this->attach($id, $attributes, $touch);
+                if ($this->using) {
+                    $this->attach($id, $attributes, $touch);
+                } else {
+                    $columns = array_keys($attributes);
+
+                    sort($columns);
+
+                    $attaching[implode(',', $columns)][$id] = $attributes;
+                }
 
                 $changes['attached'][] = $this->castKey($id);
             }
@@ -248,6 +258,15 @@ trait InteractsWithPivotTable
             elseif (count($attributes) > 0 &&
                 $this->updateExistingPivot($id, $attributes, $touch)) {
                 $changes['updated'][] = $this->castKey($id);
+            }
+        }
+
+        // Records in a single insert must share the same columns, so the new records are
+        // grouped by them. We will also insert the records in chunks to stay below the
+        // limit on the number of bindings that a database allows in a single query.
+        foreach ($attaching as $group) {
+            foreach (array_chunk($group, 100, true) as $chunk) {
+                $this->attach($chunk, [], $touch);
             }
         }
 

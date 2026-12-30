@@ -110,6 +110,44 @@ final class DatabaseEloquentBelongsToManySyncReturnValueTypeTest extends TestCas
         });
     }
 
+    public function testSyncInsertsNewRecordsInBulk(): void
+    {
+        $user = BelongsToManySyncTestTestUser::create(['id' => 1, 'email' => 'taylorotwell@gmail.com']);
+
+        $articleIDs = array_map(fn (int $id): string => 'article-'.$id, range(1, 250));
+
+        BelongsToManySyncTestTestArticle::insert(array_map(fn (string $id): array => ['id' => $id, 'title' => $id], $articleIDs));
+
+        $this->connection()->enableQueryLog();
+
+        $changes = $user->articles()->sync($articleIDs);
+
+        // one query for the current records and three chunks of inserts
+        $this->assertCount(4, $this->connection()->getQueryLog());
+        $this->assertSame(['attached' => $articleIDs, 'detached' => [], 'updated' => []], $changes);
+        $this->assertSame(250, $user->articles()->count());
+    }
+
+    public function testSyncInsertsNewRecordsWithDifferentPivotAttributes(): void
+    {
+        $this->seedData();
+
+        $user = BelongsToManySyncTestTestUser::query()->first();
+
+        $changes = $user->articles()->sync([
+            '7b7306ae-5a02-46fa-a84c-9538f45c7dd4' => ['visible' => true],
+            (string) (PHP_INT_MAX + 1),
+            '1' => ['visible' => true],
+        ]);
+
+        $this->assertCount(3, $changes['attached']);
+        $this->assertEquals([
+            '1' => 1,
+            '7b7306ae-5a02-46fa-a84c-9538f45c7dd4' => 1,
+            (string) (PHP_INT_MAX + 1) => 0,
+        ], $this->connection()->table('article_user')->pluck('visible', 'article_id')->all());
+    }
+
     /**
      * Get a database connection instance.
      *
